@@ -1,0 +1,415 @@
+.modal.navigation-map {
+  --ink: #213f40;
+  --sea-ink: #345755;
+  --vermillion: #9f3826;
+  --vellum: #f1e4c2;
+  --chart-line: #6555368a;
+  isolation: isolate;
+  position: relative;
+  width: min(1060px, 100%);
+  padding: clamp(16px, 2.45vw, 32px);
+  color: var(--ink);
+  border: 1px solid #e2c99c;
+  box-shadow:
+    inset 0 0 35px #794e1640,
+    0 28px 100px #03141cb0;
+  background:
+    radial-gradient(ellipse at 30% 30%, #fff3d172, transparent 56%),
+    radial-gradient(ellipse at 85% 80%, #b28c4917, transparent 48%),
+    repeating-linear-gradient(91deg, #795d2810 0, transparent 1px, transparent 9px), var(--vellum);
+}
+.modal.navigation-map::before,
+.modal.navigation-map::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.modal.navigation-map::before {
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 130 130' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.22'/%3E%3C/svg%3E");
+  background-size: 145px 145px;
+  mix-blend-mode: multiply;
+  opacity: 0.63;
+  z-index: -1;
+}
+.modal.navigation-map::after {
+  inset: 9px;
+  border: 1px solid var(--chart-line);
+  outline: 1px solid #907a4d50;
+  outline-offset: 3px;
+}
+.modal.navigation-map > .close {
+  background: transparent;
+  border-color: #76593572;
+  width: 42px;
+  height: 42px;
+  top: clamp(21px, 2.5vw, 32px);
+  right: clamp(21px, 2.5vw, 32px);
+}
+.modal.navigation-map > .close span {
+  background: var(--ink);
+}
+.modal.navigation-map > .close:hover {
+  background: #926a2919;
+}
+.navigation-map button:focus-visible {
+  outline: 2px solid var(--vermillion);
+  outline-offset: 3px;
+}
+.voyage-chart .chart-heading,
+.voyage-chart .chart-key {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.voyage-chart .chart-heading {
+  margin: 1px 0 20px;
+  padding-right: 54px;
+  min-height: 42px;
+}
+.voyage-chart .chart-heading h2 {
+  line-height: 1.08;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--title-font);
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  letter-spacing: normal;
+  font-weight: 400;
+}
+.chart-heading > span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.21em;
+  text-transform: uppercase;
+  color: #6d5d3a;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: 25px;
+  margin: 5px 12px 0 0;
+}
+.chart-heading > span::before {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--chart-line);
+}
+.voyage-chart .chart-sheet {
+  display: block;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1000/440;
+  min-height: 320px;
+  padding: 0;
+  border-block: 1px solid var(--chart-line);
+  background: radial-gradient(ellipse at 70% 46%, #8ab4a730, transparent 71%), #bfd1ad30;
+}
+.chart-engraving {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.chart-engraving.chart-narrow {
+  display: none;
+}
+.chart-tracks path {
+  stroke: #78452e;
+  stroke-width: 2;
+  stroke-dasharray: 3.2 6;
+  vector-effect: non-scaling-stroke;
+  transition:
+    stroke-width 0.2s,
+    stroke 0.2s;
+}
+.chart-tracks path.charted {
+  stroke: #943623;
+  stroke-width: 2.7;
+}
+.chart-tracks path.charted-preview {
+  stroke: #993b2a;
+  stroke-width: 3.3;
+}
+.navigation-map .chart-port {
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: var(--point-x);
+  top: var(--point-y);
+  margin: -22px;
+  background: none;
+  padding: 0;
+  text-align: center;
+  cursor: pointer;
+  border: 0;
+  border-radius: 50%;
+}
+.chart-port .chart-pin {
+  display: grid;
+  position: relative;
+  width: 19px;
+  height: 19px;
+  place-items: center;
+  background: var(--vellum);
+  color: var(--ink);
+  border: 1.8px solid currentColor;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #f2e5c3bf;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+.chart-port .chart-pin i,
+.chart-key i {
+  width: 9px;
+  height: 9px;
+  display: block;
+  border-radius: 50%;
+  background: currentColor;
+}
+.chart-port[aria-current] .chart-pin,
+.chart-port:hover .chart-pin,
+.chart-port:focus-visible .chart-pin {
+  color: var(--vermillion);
+  transform: scale(1.25);
+}
+.chart-port[aria-current] .chart-pin::before {
+  content: '';
+  inset: -5px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.8;
+  position: absolute;
+}
+.chart-port[aria-current] .chart-pin::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.35;
+  animation: port-signal 3.4s ease-out infinite;
+}
+@keyframes port-signal {
+  0%,
+  15% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+.chart-port .chart-caption {
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  text-shadow:
+    0 0 2px #f2e6c9,
+    0 0 5px #f2e6c9,
+    0 0 10px #f2e6c9;
+  line-height: 1.25;
+  padding: 3px;
+  font-family: var(--body-font);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: center;
+}
+.chart-caption::before {
+  position: absolute;
+  inset: -4px -7px;
+  content: '';
+  background: radial-gradient(ellipse closest-side, #f2e5c5e0 55%, transparent);
+  z-index: -1;
+}
+.chart-port.mark-about .chart-caption,
+.chart-port.mark-projects .chart-caption {
+  bottom: calc(100% - 1px);
+  top: auto;
+}
+.chart-port .chart-caption strong {
+  font-family: var(--title-font);
+  font-weight: 400;
+  font-size: clamp(1.14rem, 1.9vw, 1.55rem);
+  letter-spacing: normal;
+}
+.chart-port .chart-caption > span {
+  font-size: 0.875rem;
+  color: #34534b;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.chart-port[aria-current] strong,
+.chart-port:hover strong,
+.chart-port:focus-visible strong {
+  color: var(--vermillion);
+}
+.chart-port:hover strong,
+.chart-port:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.voyage-chart .chart-key {
+  justify-content: space-between;
+  padding: 17px 2px 0 5px;
+  color: var(--sea-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.chart-key span:first-child {
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  color: var(--vermillion);
+  font-weight: 700;
+}
+.chart-key i {
+  outline: 1.5px solid currentColor;
+  outline-offset: 3px;
+}
+@media (max-width: 740px) {
+  .modal.navigation-map {
+    width: min(455px, 100%);
+    padding: 21px 18px 22px;
+  }
+  .voyage-chart .chart-heading {
+    min-height: 40px;
+    margin-bottom: 13px;
+    padding-right: 40px;
+  }
+  .voyage-chart .chart-heading h2 {
+    font-size: clamp(1.65rem, 6.5vw, 2.05rem);
+  }
+  .voyage-chart .chart-heading > span {
+    display: none;
+  }
+  .modal.navigation-map > .close {
+    top: 19px;
+    right: 18px;
+  }
+  .voyage-chart .chart-sheet {
+    min-height: 490px;
+    aspect-ratio: auto;
+    height: clamp(490px, 64svh, 625px);
+  }
+  .chart-engraving.chart-narrow {
+    display: block;
+  }
+  .chart-engraving.chart-wide {
+    display: none;
+  }
+  .navigation-map .chart-port {
+    left: var(--mobile-x);
+    top: var(--mobile-y);
+  }
+  .chart-port .chart-caption,
+  .chart-port.mark-about .chart-caption,
+  .chart-port.mark-projects .chart-caption {
+    top: 50%;
+    bottom: auto;
+    left: 100%;
+    transform: translateY(-50%);
+    text-align: left;
+    align-items: flex-start;
+    padding: 6px 4px;
+    gap: 2px;
+    background: radial-gradient(ellipse at center, #efe4c5 36%, #efe4c5b5 65%, transparent);
+  }
+  .chart-port.chart-port-end .chart-caption {
+    left: auto;
+    right: 100%;
+    text-align: right;
+    align-items: flex-end;
+  }
+  .chart-port .chart-caption strong {
+    font-size: 1.3rem;
+  }
+  .chart-port .chart-caption > span {
+    font-size: 0.875rem;
+  }
+  .chart-tracks path {
+    stroke-width: 1.6;
+    stroke-dasharray: 2 5;
+  }
+  .chart-tracks path.charted {
+    stroke-width: 2.1;
+  }
+  .voyage-chart .chart-key {
+    padding: 16px 1px 0 5px;
+    gap: 12px;
+    line-height: 1.3;
+  }
+  .chart-key span:first-child {
+    font-size: 0.8125rem;
+    gap: 12px;
+    white-space: nowrap;
+  }
+  .chart-key span:last-child {
+    font-size: 0.8125rem;
+    text-align: right;
+    max-width: 145px;
+  }
+}
+@media (max-height: 740px) and (min-width: 741px) {
+  .modal.navigation-map {
+    width: min(970px, 100%);
+    padding: 22px;
+  }
+  .voyage-chart .chart-sheet {
+    max-height: 60svh;
+  }
+  .voyage-chart .chart-heading {
+    margin-bottom: 12px;
+  }
+  .voyage-chart .chart-heading h2 {
+    font-size: 2.1rem;
+  }
+  .modal.navigation-map > .close {
+    top: 21px;
+    right: 21px;
+  }
+  .voyage-chart .chart-key {
+    padding-top: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-port[aria-current] .chart-pin::after {
+    animation: none;
+  }
+}
+
+.chart-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(12px, 4vw, 28px);
+  margin-top: 10px;
+  padding-top: 5px;
+  border-top: 1px solid var(--chart-line);
+}
+.chart-options button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 3px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.chart-options button:hover {
+  color: var(--vermillion);
+}

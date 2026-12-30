@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071d28">
+    <meta name="description" content="Explore Pauldhinakaran (Ashwin)’s UI/UX, graphic design and motion portfolio aboard the Thousand Sunny.">
+    <title>GRAND LINE — A Creative Journey</title>
+    <link rel="icon" href="compass.svg">
+    <link rel="stylesheet" href="css/fonts.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/artwork.css">
+    <link rel="stylesheet" href="css/chart.css">
+    <link rel="stylesheet" href="css/navigation.css">
+    <link rel="stylesheet" href="css/port-projects.css">
+    <link rel="stylesheet" href="css/voyage.css">
+    <link rel="stylesheet" href="css/portfolio.css">
+    <link rel="stylesheet" href="css/ports.css">
+  </head>
+  <body>
+    <div id="root">
+      <div class="portfolio-visible">
+        <a class="skip-link" href="#about">Skip to portfolio content</a>
+      </div>
+
+      <!-- 3D ocean and ship -->
+      <div class="world-layer" aria-hidden="true"></div>
+
+      <!-- Free-look controls for the eight locations -->
+      <div hidden class="lookout" role="dialog" aria-modal="true" aria-label="Explore the 3D world">
+        <div class="drag-scene" aria-hidden="true"></div>
+        <div class="lookout-top">
+          <div class="lookout-place">
+            <div class="eternal-pose" aria-hidden="true">
+              <div class="pose-dome"><div class="pose-needle" style="transform:rotate(-33deg)"></div></div>
+              <div class="pose-base"></div>
+            </div>
+            <div><span class="eyebrow">Eternal Pose</span><h2 aria-live="polite">Foosha Village</h2></div>
+          </div>
+          <button class="back-to-page">Back to portfolio <span aria-hidden="true">×</span></button>
+        </div>
+        <div class="lookout-footer">
+          <div class="lookout-tools">
+            <span>Drag to look around</span>
+            <button data-action="reset">Reset view</button>
+            <button data-action="motion">Pause voyage</button>
+          </div>
+          <nav aria-label="Visit a destination">
+            <button aria-pressed="true">Foosha Village</button>
+            <button aria-pressed="false">Ohara</button>
+            <button aria-pressed="false">Water 7</button>
+            <button aria-pressed="false">Wano Country</button>
+            <button aria-pressed="false">Egghead Island</button>
+            <button aria-pressed="false">Sabaody Archipelago</button>
+            <button aria-pressed="false">Loguetown</button>
+            <button aria-pressed="false">Reverse Mountain</button>
+          </nav>
+        </div>
+      </div>
+      <div class="portfolio-visible">
+        <div class="world-shade" data-section="home" data-sailing="true" aria-hidden="true"></div>
+
+        <!-- Loading screen -->
+        <div class="loading-screen" role="status">
+          <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+            <circle cx="40" cy="40" r="31" stroke="currentColor" stroke-width=".8"></circle>
+            <circle cx="40" cy="40" r="25" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="1 6"></circle>
+            <path d="m40 4 7 29 29 7-29 7-7 29-7-29-29-7 29-7Z" stroke="currentColor"></path>
+            <path d="M40 4v36l7-7ZM76 40H40l7 7ZM40 76V40l-7 7ZM4 40h36l-7-7Z" fill="currentColor"></path>
+            <circle cx="40" cy="40" r="4" fill="#092b37" stroke="currentColor"></circle>
+          </svg>
+          <span class="eyebrow">PREPARING YOUR JOURNEY</span>
+          <h2>A world beyond<br>the horizon.</h2>
+          <div class="loading-track"><span style="width:0%"></span></div>
+          <p>Setting our course…</p>
+          <button class="text-button">Continue without 3D</button>
+        </div>
+
+        <!-- Main navigation and straw hat -->
+        <header class="site-nav">
+          <nav aria-label="Main navigation">
+            <button class="nav-menu" aria-controls="port-links" aria-expanded="false">
+              <svg width="21" height="18" viewBox="0 0 21 18" aria-hidden="true">
+                <path d="M1 2h19M1 9h19M1 16h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              </svg>
+              Menu
+            </button>
+            <div id="port-links" class="nav-links">
+              <a aria-current="location" href="#home">Home</a>
+              <a href="#about">About Me</a>
+              <a href="#skills">Skills</a>
+              <a href="#experience">Experience</a>
+              <a href="#projects">Projects</a>
+              <a href="#contact">Contact</a>
+            </div>
+          </nav>
+          <button class="map-toggle" aria-label="Open navigation map" aria-haspopup="dialog">
+            <svg width="38" height="38" viewBox="0 0 64 64" fill="none" stroke="#321c16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <g transform="rotate(-13 32 32)">
+                <path d="M2 39C2 26 62 26 62 39V42C62 56 2 56 2 42Z" fill="#cb792b"></path>
+                <ellipse cx="32" cy="39" rx="30" ry="10" fill="#ffcf57" stroke-width="2"></ellipse>
+                <path d="M5 39Q6 36 12 35M8 43Q14 47 28 47" stroke="#fff3a2" stroke-width="2"></path>
+                <path d="M14 37C14 21 20 12 32 12S50 21 50 37C45 44 19 44 14 37Z" fill="#ffda64"></path>
+                <path d="M33 13.3Q44 17 43 35L49 34Q48 14 33 13.3Z" fill="#e99732" stroke="none"></path>
+                <path d="M19 25Q22 17 30 16" stroke="#fff4ab" stroke-width="3"></path>
+                <path d="M14.7 28Q32 36 49.3 28L50 37C45 44 19 44 14 37Z" fill="#ef3132" stroke-width="2"></path>
+                <path d="M42 31.5L48.4 29.6L48.8 36.6Q47 38.5 42 39.6Z" fill="#af1626" stroke="none"></path>
+                <path d="M26 23L28 21M32 20L34 18M38 25L40 23M11 41L13 40M20 45L22 44M46 45L48 43M53 41L55 39" stroke="#99551c" stroke-width="1.6"></path>
+              </g>
+            </svg>
+          </button>
+        </header>
+        <main>
+
+          <!-- Home · Foosha Village -->
+          <section id="home" class="hero" data-arrived="false">
+            <div class="hero-copy">
+              <div class="eyebrow">Pauldhinakaran (Ashwin)</div>
+              <h1 tabindex="-1"><span>Senior UI/UX Designer</span> <span><b>and</b> Graphic Designer</span></h1>
+              <div class="hero-location">Coimbatore, IN</div>
+            </div>
+          </section>
+
+          <!-- About me · Ohara -->
+          <section id="about" class="about journey-section" data-arrived="false">
+            <div class="port-popup" data-open="false" data-closed="false" inert>
+              <button class="port-reopen" type="button" aria-label="Show Ohara content" inert>
+                <svg viewBox="0 0 24 24" height="18" width="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"></path>
+                  <circle cx="12" cy="10" r="2.7"></circle>
+                </svg>
+                <span>Ohara</span>
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" width="17" aria-hidden="true">
+                  <path d="m4 11 5-5 5 5"></path>
+                </svg>
+              </button>
+              <div class="port-card" inert>
+                <div class="port-bar">
+                  <span class="port-caption">
+                    <svg viewBox="0 0 24 24" height="18" width="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"></path>
+                      <circle cx="12" cy="10" r="2.7"></circle>
+                    </svg>
+                    THE CAPTAIN’S LOG · Ohara
+                  </span>
+                  <button class="port-dismiss" type="button" aria-label="Hide Ohara content">
+                    <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" width="19" aria-hidden="true">
+                      <path d="M5 5l12 12M5 17 17 5"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="port-scroll" role="region" aria-label="Ohara" tabindex="0">
+                  <div class="section-intro">
+                    <h2 tabindex="-1">Good design starts with <em>curiosity.</em></h2>
+                  </div>
+                  <div class="about-layout">
+                    <div class="wanted-poster">
+                      <span class="poster-top">WANTED</span>
+                      <span class="poster-sub">FOR BOLD IDEAS &amp; THOUGHTFUL DESIGN</span>
+                      <div class="portrait-placeholder">
+                        <img src="paul-pirate.webp" alt="Pirate captain portrait of Pauldhinakaran (Ashwin)" decoding="async" fetchpriority="low">
+                      </div>
+                      <strong>Pauldhinakaran (Ashwin)</strong>
+                      <div class="poster-bottom">
+                        <span>UI / UX · VISUAL DESIGN</span>
+                        <svg viewBox="0 0 70 30" aria-hidden="true">
+                          <path d="M3 23Q17 7 32 22Q43 9 66 21M20 19l9-14 15 0 9 14M28 8l4-5h9l5 5" fill="none" stroke="currentColor" stroke-width="2"></path>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="about-copy">
+                      <p class="lead">Pauldhinakaran (Ashwin) · Senior UI/UX Designer</p>
+                      <p>I’m based in Coimbatore and currently work at Twenty4 Jewellery Industries.</p>
+                      <p>I design responsive websites and mobile apps. I start by finding out what people need, then map their paths through the product with wireframes and interactive prototypes.</p>
+                      <blockquote>I build design systems and work closely with developers to make the final product easy to use.</blockquote>
+                      <div class="experience-inline">
+                        <strong>3<span>YEARS</span></strong>
+                        <p>in UI/UX and graphic design</p>
+                      </div>
+                      <div class="expertise-tags">
+                        <span>User Research</span>
+                        <span>Wireframing</span>
+                        <span>Prototyping</span>
+                        <span>Design Systems</span>
+                        <span>Graphic Design</span>
+                      </div>
+                    </div>
+                    <div class="about-practice">
+                      <div>
+                        <h3>Designing for small screens</h3>
+                        <p>On a small screen, I look for the one decision a person needs to make next. I use the layout, the button label and the order of information to make that choice clear.</p>
+                      </div>
+                      <div>
+                        <h3>From print to pixels</h3>
+                        <p>I also design posters and visual identities. In a poster, the size of a word can make you stop and look. In an interface, that same choice can help you find your way.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="location-footnote">OHARA · THE TREE OF KNOWLEDGE</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Skills · Water 7 -->
+          <section id="skills" class="skills journey-section" data-arrived="false">
+            <div class="port-popup" data-open="false" data-closed="false" inert>
+              <button class="port-reopen" type="button" aria-label="Show Water 7 content" inert>
+                <svg viewBox="0 0 24 24" height="18" width="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"></path>
+                  <circle cx="12" cy="10" r="2.7"></circle>
+                </svg>
+                <span>Water 7</span>
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" width="17" aria-hidden="true">
+                  <path d="m4 11 5-5 5 5"></path>
+                </svg>
+              </button>
+              <div class="port-card" inert>
+                <div class="port-bar">
+                  <span class="port-caption">
+                    <svg viewBox="0 0 24 24" height="18" width="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"></path>
+                      <circle cx="12" cy="10" r="2.7"></circle>
+                    </svg>
+                    THE CREATIVE CREW · Water 7
+                  </span>
+                  <button class="port-dismiss" type="button" aria-label="Hide Water 7 content">
+                    <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" width="19" aria-hidden="true">
+                      <path d="M5 5l12 12M5 17 17 5"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="port-scroll" role="region" aria-label="Water 7" tabindex="0">
+                  <div class="section-intro">
+                    <h2 tabindex="-1">Different disciplines. <em>One creative compass.</em></h2>
+                    <p>Every adventure calls for a different skill.</p>
+                  </div>
+                  <div class="skills-board">
+                    <div class="skill-tabs" role="tablist" aria-label="Creative disciplines">
+                      <button id="tab-0" role="tab" aria-selected="true" aria-controls="panel-0" tabindex="0" class="selected">
+                        <span>UX Design</span>
+                        <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                          <circle cx="40" cy="40" r="31" stroke="currentColor" stroke-width=".8"></circle>
+                          <circle cx="40" cy="40" r="25" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="1 6"></circle>
+                          <path d="m40 4 7 29 29 7-29 7-7 29-7-29-29-7 29-7Z" stroke="currentColor"></path>
+                          <path d="M40 4v36l7-7ZM76 40H40l7 7ZM40 76V40l-7 7ZM4 40h36l-7-7Z" fill="currentColor"></path>
+                          <circle cx="40" cy="40" r="4" fill="#092b37" stroke="currentColor"></circle>
+                        </svg>
+                      </button>
+                      <button id="tab-1" role="tab" aria-selected="false" aria-controls="panel-1" tabindex="-1">
+                        <span>UI Design</span>
+                        <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                          <circle cx="40" cy="40" r="31" stroke="currentColor" stroke-width=".8"></circle>
+                          <circle cx="40" cy="40" r="25" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="1 6"></circle>
+                          <path d="m40 4 7 29 29 7-29 7-7 29-7-29-29-7 29-7Z" stroke="currentColor"></path>
+                          <path d="M40 4v36l7-7ZM76 40H40l7 7ZM40 76V40l-7 7ZM4 40h36l-7-7Z" fill="currentColor"></path>
+                          <circle cx="40" cy="40" r="4" fill="#092b37" stroke="currentColor"></circle>
+                        </svg>
+                      </button>
+                      <button id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">
+                        <span>Prototyping</span>
+                        <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                          <circle cx="40" cy="40" r="31" stroke="currentColor" stroke-width=".8"></circle>
+                          <circle cx="40" cy="40" r="25" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="1 6"></circle>
+                          <path d="m40 4 7 29 29 7-29 7-7 29-7-29-29-7 29-7Z" stroke="currentColor"></path>
+                          <path d="M40 4v36l7-7ZM76 40H40l7 7ZM40 76V40l-7 7ZM4 40h36l-7-7Z" fill="currentColor"></path>
+                          <circle cx="40" cy="40" r="4" fill="#092b37" stroke="currentColor"></circle>
+                        </svg>
+                      </button>
+                      <button id="tab-3" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1">
+                        <span>Graphic Design</span>
+                        <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                          <circle cx="40" cy="40" r="31" stroke="currentColor" stroke-width=".8"></circle>
+                          <circle cx="40" cy="40" r="25" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="1 6"></circle>
+                          <path d="m40 4 7 29 29 7-29 7-7 29-7-29-29-7 29-7Z" stroke="currentColor"></path>
+                          <path d="M40 4v36l7-7ZM76 40H40l7 7ZM40 76V40l-7 7ZM4 40h36l-7-7Z" fill="currentColor"></path>
+                          <circle cx="40" cy="40" r="4" fill="#092b37" stroke="currentColor"></circle>
+                        </svg>
+                      </button>
+                      <button id="tab-4" role="tab" aria-selected="false" aria-controls="panel-4" tabindex="-1">
+                        <span>Design Tools</span>
+                        <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                          <circle cx="40" cy="40" r="31" stroke="currentColor" stroke-width=".8"></circle>
+                          <circle cx="40" cy="40" r="25" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="1 6"></circle>
+                          <path d="m40 4 7 29 29 7-29 7-7 29-7-29-29-7 29-7Z" stroke="currentColor"></path>
+                          <path d="M40 4v36l7-7ZM76 40H40l7 7ZM40 76V40l-7 7ZM4 40h36l-7-7Z" fill="currentColor"></path>
+                          <circle cx="40" cy="40" r="4" fill="#092b37" stroke="currentColor"></circle>
+                        </svg>
+                      </button>
+                      <button id="tab-5" role="tab" aria-selected="false" aria-controls="panel-5" tabindex="-1">
+                        <span>Video Editing</span>
+                        <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                          <circle cx="40" cy="40" r="31" stroke="currentColor" stroke-width=".8"></circle>
+                          <circle cx="40" cy="40" r="25" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="1 6"></circle>
+                          <path d="m40 4 7 29 29 7-29 7-7 29-7-29-29-7 29-7Z" stroke="currentColor"></path>
+                          <path d="M40 4v36l7-7ZM76 40H40l7 7ZM40 76V40l-7 7ZM4 40h36l-7-7Z" fill="currentColor"></path>
+                          <circle cx="40" cy="40" r="4" fill="#092b37" stroke="currentColor"></circle>
+                        </svg>
+                      </button>
+                    </div>
+                    <div class="skill-content" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+                      <span class="eyebrow">UX Design · 1 / 6</span>
+                      <h3>User research and flows</h3>
+                      <p>I use research to understand what people need, then plan the steps and words that guide them through a task.</p>
+                      <ul>
+                        <li>User Research</li>
+                        <li>User Flows</li>
+                        <li>Information Architecture</li>
+                        <li>UX Writing</li>
+                      </ul>
+                    </div>
+                    <div hidden class="skill-content" role="tabpanel" id="panel-1" aria-labelledby="tab-1">
+                      <span class="eyebrow">UI Design · 2 / 6</span>
+                      <h3>Responsive interfaces</h3>
+                      <p>I design accessible layouts for web and mobile and use design systems to keep components consistent across screens.</p>
+                      <ul><li>Responsive Design</li><li>Accessibility</li><li>Design Systems</li></ul>
+                    </div>
+                    <div hidden class="skill-content" role="tabpanel" id="panel-2" aria-labelledby="tab-2">
+                      <span class="eyebrow">Prototyping · 3 / 6</span>
+                      <h3>From wireframes to prototypes</h3>
+                      <p>I connect wireframes in Figma to show how an interaction works before development begins.</p>
+                      <ul><li>Wireframing</li><li>Interactive Prototyping</li><li>Figma</li></ul>
+                    </div>
+                    <div hidden class="skill-content" role="tabpanel" id="panel-3" aria-labelledby="tab-3">
+                      <span class="eyebrow">Graphic Design · 4 / 6</span>
+                      <h3>Visual identity and layout</h3>
+                      <p>I pair type, colour and imagery to give a brand a consistent look across posters, stationery and digital graphics.</p>
+                      <ul><li>Typography</li><li>Colour</li><li>Layout</li><li>Visual Identity</li></ul>
+                    </div>
+                    <div hidden class="skill-content" role="tabpanel" id="panel-4" aria-labelledby="tab-4">
+                      <span class="eyebrow">Design Tools · 5 / 6</span>
+                      <h3>Interface and graphic design</h3>
+                      <p>These are the tools I use for interfaces, graphics and websites.</p>
+                      <ul><li>Figma</li><li>Photoshop</li><li>Illustrator</li><li>Canva</li><li>WordPress</li></ul>
+                    </div>
+                    <div hidden class="skill-content" role="tabpanel" id="panel-5" aria-labelledby="tab-5">
+                      <span class="eyebrow">Video Editing · 6 / 6</span>
+                      <h3>Motion and video</h3>
+                      <p>I use After Effects for motion graphics and Premiere Pro for video editing.</p>
+                      <ul><li>After Effects</li><li>Premiere Pro</li></ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Experience · Wano Country -->
+          <section id="experience" class="experience journey-section" data-arrived="false">
+            <div class="port-popup" data-open="false" data-closed="false" inert>
+              <button class="port-reopen" type="button" aria-label="Show Wano Country content" inert>
+                <svg viewBox="0 0 24 24" height="18" width="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"></path>
+                  <circle cx="12" cy="10" r="2.7"></circle>
+                </svg>
+                <span>Wano Country</span>
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" width="17" aria-hidden="true">
+                  <path d="m4 11 5-5 5 5"></path>
+                </svg>
+              </button>
+              <div class="port-card" inert>
+                <div class="port-bar">
+                  <span class="port-caption">
+                    <svg viewBox="0 0 24 24" height="18" width="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"></path>
+                      <circle cx="12" cy="10" r="2.7"></circle>
+                    </svg>
+                    THE VOYAGE · Wano Country
+                  </span>
+                  <button class="port-dismiss" type="button" aria-label="Hide Wano Country content">
+                    <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" width="19" aria-hidden="true">
+                      <path d="M5 5l12 12M5 17 17 5"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="port-scroll" role="region" aria-label="Wano Country" tabindex="0">
+                  <div class="section-intro career-intro">
+                    <h2 tabindex="-1">My <em>journey</em></h2>
+                    <div class="career-tabs" role="tablist" aria-label="My journey">
+                      <button type="button" role="tab" id="career-Work" aria-selected="true" aria-controls="timeline-Work" tabindex="0">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                          <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3"></path>
+                        </svg>
+                        Work
+                      </button>
+                      <button type="button" role="tab" id="career-Education" aria-selected="false" aria-controls="timeline-Education" tabindex="-1">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                          <path d="m1 9 11-6 11 6-11 6ZM5 11.5V17q7 6 14 0v-5.5M22 10v7"></path>
+                        </svg>
+                        Education
+                      </button>
+                    </div>
+                  </div>
+                  <div class="timeline" role="tabpanel" id="timeline-Work" aria-labelledby="career-Work" tabindex="0">
+                    <article>
+                      <span class="timeline-dot"></span>
+                      <span class="eyebrow">Twenty4 Jewellery Industries</span>
+                      <span class="career-date">2026–Present</span>
+                      <h3>Senior UI/UX Designer</h3>
+                    </article>
+                    <article>
+                      <span class="timeline-dot"></span>
+                      <span class="eyebrow">Vallaham, Nool Media</span>
+                      <span class="career-date">2024–2026</span>
+                      <h3>UI/UX &amp; Graphic Designer</h3>
+                      <p>Coimbatore</p>
+                    </article>
+                    <article>
+                      <span class="timeline-dot"></span>
+                      <span class="eyebrow">NTT DATA</span>
+                      <span class="career-date">2021</span>
+                      <h3>Operations Senior Rep</h3>
+                      <p>Coimbatore</p>
+                    </article>
+                  </div>
+                  <div class="timeline" role="tabpanel" id="timeline-Education" aria-labelledby="career-Education" hidden tabindex="0">
+                    <article>
+                      <span class="timeline-dot"></span>
+                      <h3>Higher Certification in GUID</h3>
+                      <span class="career-date">2024</span>
+                      <p>Web and UI/UX design, front-end development</p>
+                      <p>Image Creative Education, Coimbatore</p>
+                    </article>
+                    <article>
+                      <span class="timeline-dot"></span>
+                      <h3>B.Sc. Information Technology</h3>
+                      <span class="career-date">2021</span>
+                      <p>Nehru Arts and Science College, Coimbatore</p>
+                    </article>
+                    <article>
+                      <span class="timeline-dot"></span>
+                      <h3>Higher Secondary School</h3>
+                      <span class="career-date">2018</span>
+                      <p>Government Higher Secondary School, Madukkarai, Coimbatore, Tamil Nadu 641105</p>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Selected work · Egghead Island -->
+          <section id="projects" class="projects journey-section" aria-labelledby="work-heading" data-arrived="false">
+            <div class="port-popup" data-open="false" data-closed="false" inert>
+              <button class="port-reopen" type="button" aria-label="Show Egghead Island content" inert>
+                <svg viewBox="0 0 24 24" height="18" width="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"></path>
+                  <circle cx="12" cy="10" r="2.7"></circle>
+                </svg>
+                <span>Egghead Island</span>
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" width="17" aria-hidden="true">
+                  <path d="m4 11 5-5 5 5"></path>
+                </svg>
+              </button>
+              <div class="port-card" inert>
+                <div class="port-bar">
+                  <span class="port-caption">
+                    <svg viewBox="0 0 24 24" height="18" width="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"></path>
+                      <circle cx="12" cy="10" r="2.7"></circle>
+                    </svg>
+                    Egghead Island
+                  </span>
+                  <button class="port-dismiss" type="button" aria-label="Hide Egghead Island content">
+                    <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" width="19" aria-hidden="true">
+                      <path d="M5 5l12 12M5 17 17 5"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="port-scroll" role="region" aria-label="Egghead Island" tabindex="0">
+                  <div class="work-intro">
+                    <h2 id="work-heading" tabindex="-1">Selected <em>work</em></h2>
+                    <p>Concept projects in interface design, visual identity, and mobile apps.</p>
+                  </div>
+                  <div class="work-grid">
+                    <article data-shown="false" class="work-card" aria-labelledby="title-orbit">
+                      <div class="artwork-frame">
+                        <div class="project-art blue" role="img" aria-label="A weekly bar chart on a desktop dashboard beside a phone with a progress ring.">
+                          <div class="orbit orbit-one"></div>
+                          <div class="orbit orbit-two"></div>
+                          <div class="dashboard">
+                            <div class="dash-menu"><b>O.</b><i></i><i></i><i></i></div>
+                            <div class="dash-body">
+                              <small>A LITTLE MORE CLARITY</small>
+                              <h4>Your world.<br>In balance.</h4>
+                              <div class="dash-graph">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                              </div>
+                              <div class="dash-tiles"><i></i><i></i><i></i></div>
+                            </div>
+                          </div>
+                          <div class="phone">
+                            <div class="phone-pill"></div>
+                            <span>Good morning.</span>
+                            <b>Make room<br>for more.</b>
+                            <div class="phone-ring"></div>
+                            <i></i>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="work-info">
+                        <span class="work-category">UI/UX DESIGN</span>
+                        <h3 id="title-orbit">Orbit</h3>
+                      </div>
+                      <p>A desktop and mobile dashboard that brings the week’s overview and next action into one place.</p>
+                      <a class="work-action" href="work/orbit/index.html" aria-describedby="title-orbit">View project</a>
+                    </article>
+                    <article data-shown="false" class="work-card" aria-labelledby="title-line-shift">
+                      <div class="artwork-frame">
+                        <img src="projects/line-shift.svg" loading="lazy" alt="Two phone screens showing the next trains and a lime route to West End.">
+                      </div>
+                      <div class="work-info">
+                        <span class="work-category">MOBILE APP</span>
+                        <h3 id="title-line-shift">Line Shift</h3>
+                      </div>
+                      <p>A transit planner that pairs train times with a map of the journey ahead.</p>
+                      <a class="work-action" href="work/line-shift/index.html" aria-describedby="title-line-shift">View project</a>
+                    </article>
+                    <article data-shown="false" class="work-card" aria-labelledby="title-duskdrop">
+                      <div class="artwork-frame">
+                        <img src="projects/duskdrop.svg" loading="lazy" alt="Sunset and Midnight coffee pouches with bold stacked Duskdrop lettering above a striped setting sun.">
+                      </div>
+                      <div class="work-info">
+                        <span class="work-category">BRAND &amp; VISUAL DESIGN</span>
+                        <h3 id="title-duskdrop">Duskdrop</h3>
+                      </div>
+                      <p>A pair of coffee bags with a custom wordmark and a sun that sinks into waves.</p>
+                      <a class="work-action" href="work/duskdrop/index.html" aria-describedby="title-duskdrop">View project</a>
+                    </article>
+                    <article data-shown="false" class="work-card" aria-labelledby="title-little-wins">
+                      <div class="artwork-frame">
+                        <img src="projects/little-wins.svg" loading="lazy" alt="A blue and yellow habit tracker with two completed tasks and a weekly chart.">
+                      </div>
+                      <div class="work-info">
+                        <span class="work-category">MOBILE APP</span>
+                        <h3 id="title-little-wins">Little Wins</h3>
+                      </div>
+                      <p>A daily habit checklist with a weekly view of small wins.</p>
+                      <a class="work-action" href="work/little-wins/index.html" aria-describedby="title-little-wins">View project</a>
+                    </article>
+                    <article data-shown="false" class="work-card" aria-labelledby="title-seat-picker">
+                      <div class="artwork-frame">
+                        <img src="projects/seat-picker.svg" loading="lazy" alt="Cinema seating plan with D5 and D6 selected beside a ticket for Late Sun.">
+                      </div>
+                      <div class="work-info">
+                        <span class="work-category">UI/UX DESIGN</span>
+                        <h3 id="title-seat-picker">Seat Picker</h3>
+                      </div>
+                      <p>A cinema booking screen that shows the seat map and ticket summary side by side.</p>
+                      <a class="work-action" href="work/seat-picker/index.html" aria-describedby="title-seat-picker">View project</a>
+                    </article>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Contact · Sabaody Archipelago -->
+          <section id="contact" class="contact journey-section" aria-labelledby="contact-title" data-arrived="false">
+            <div class="port-popup" data-open="false" data-closed="false" inert>
+              <button class="port-reopen" type="button" aria-label="Show Sabaody Archipelago content" inert>
+                <svg viewBox="0 0 24 24" height="18" width="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"></path>
+                  <circle cx="12" cy="10" r="2.7"></circle>
+                </svg>
+                <span>Sabaody Archipelago</span>
+                <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.65" width="17" aria-hidden="true">
+                  <path d="m4 11 5-5 5 5"></path>
+                </svg>
+              </button>
+              <div class="port-card" inert>
+                <div class="port-bar">
+                  <span class="port-caption">
+                    <svg viewBox="0 0 24 24" height="18" width="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <path d="M19.5 10c0 5.2-7.5 12-7.5 12S4.5 15.2 4.5 10a7.5 7.5 0 1 1 15 0Z"></path>
+                      <circle cx="12" cy="10" r="2.7"></circle>
+                    </svg>
+                    Sabaody Archipelago
+                  </span>
+                  <button class="port-dismiss" type="button" aria-label="Hide Sabaody Archipelago content">
+                    <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" width="19" aria-hidden="true">
+                      <path d="M5 5l12 12M5 17 17 5"></path>
+                    </svg>
+                  </button>
+                </div>
+                <div class="port-scroll" role="region" aria-label="Sabaody Archipelago" tabindex="0">
+                  <footer class="contact-inner">
+                    <div class="contact-heading">
+                      <h2 id="contact-title" tabindex="-1">Get in <em>touch</em></h2>
+                      <a class="button gold" href="mailto:daviddina2000@gmail.com">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                          <path d="m3 6 9 7 9-7"></path>
+                        </svg>
+                        Email me
+                      </a>
+                    </div>
+                    <div class="contact-details">
+                      <p>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                          <circle cx="12" cy="10" r="2.75"></circle>
+                        </svg>
+                        Madukkarai, Coimbatore 641105
+                      </p>
+                      <a href="tel:+919600316218">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M3 5q0-2 2-2h3l2 5-2.4 2.5a16 16 0 0 0 6 6L16 14l5 2v3q0 2-2 2C11 21 3 13 3 5Z"></path>
+                        </svg>
+                        +91 9600316218
+                      </a>
+                      <a href="https://pauldhinakaran.framer.website" target="_blank" rel="noreferrer">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9.5"></circle>
+                          <ellipse cx="12" cy="12" rx="4.2" ry="9.5"></ellipse>
+                          <path d="M3 12h18"></path>
+                        </svg>
+                        pauldhinakaran.framer.website
+                      </a>
+                    </div>
+                    <div class="contact-end">
+                      <button class="world-credits">World &amp; model credits</button>
+                      <a href="#home">
+                        <svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+                          <circle cx="40" cy="40" r="31" stroke="currentColor" stroke-width=".8"></circle>
+                          <circle cx="40" cy="40" r="25" stroke="currentColor" stroke-opacity=".4" stroke-dasharray="1 6"></circle>
+                          <path d="m40 4 7 29 29 7-29 7-7 29-7-29-29-7 29-7Z" stroke="currentColor"></path>
+                          <path d="M40 4v36l7-7ZM76 40H40l7 7ZM40 76V40l-7 7ZM4 40h36l-7-7Z" fill="currentColor"></path>
+                          <circle cx="40" cy="40" r="4" fill="#092b37" stroke="currentColor"></circle>
+                        </svg>
+                        Back to Home
+                      </a>
+                    </div>
+                  </footer>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+        <div hidden class="fallback-notice" role="status">
+          Illustrated view
+          <button>Retry 3D</button>
+          <button aria-label="Dismiss notice">×</button>
+        </div>
+
+        <!-- Voyage chart and controls -->
+        <div hidden class="modal-backdrop" id="map-dialog">
+          <div class="modal navigation-map" role="dialog" aria-modal="true" aria-labelledby="map-title">
+            <button class="close" aria-label="Close dialog"><span></span><span></span></button>
+            <div class="voyage-chart">
+              <div class="chart-heading">
+                <h2 id="map-title">Voyage chart</h2>
+                <span>The Grand Line</span>
+              </div>
+              <nav class="chart-sheet" aria-label="Voyage destinations">
+                <svg aria-hidden="true" class="chart-engraving chart-wide" viewBox="0 0 1000 440" preserveAspectRatio="none">
+                  <defs>
+                    <pattern id="map-w-hatch" width="4" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                      <path d="M.5 0V6" stroke="#565a38" opacity=".32" stroke-width=".7"></path>
+                    </pattern>
+                    <pattern id="map-w-chart" width="75" height="75" patternUnits="userSpaceOnUse">
+                      <path d="M75 0H0V75" stroke-width=".9" stroke="#4a695d" opacity=".35" fill="none"></path>
+                      <path d="M0 0V4M0 0H4M71 0H75M0 71V75" stroke="#445846" stroke-width="1.3" opacity=".45"></path>
+                    </pattern>
+                    <pattern id="map-w-waves" width="127" height="91" patternUnits="userSpaceOnUse">
+                      <path d="M20 32q4 3 8 0t8 0t8 0m-17 4q5 3 9 0m55 36q4 3 8 0t8 0" stroke="#577665" fill="none" opacity=".34" stroke-width=".9"></path>
+                    </pattern>
+                    <g id="map-w-land">
+                      <path d="M-43 -7L-38 -14L-32 -13L-34 -20L-26 -21L-23 -28L-13 -25L-8 -28L-4 -22L5 -26L8 -18L16 -20L20 -15L26 -17L30 -12L37 -13L36 -5L42 1L36 6L39 11L32 14L30 20L23 19L19 24L9 21L7 27L0 24L-4 18L-13 21L-21 17L-28 19L-26 13L-36 10L-32 5L-40 4L-38 -2Z" transform="scale(1.21)" fill="none" stroke="#456552" stroke-width=".65" opacity="0.23" stroke-dasharray="1.1 1.45"></path>
+                      <path d="M-43 -7L-38 -14L-32 -13L-34 -20L-26 -21L-23 -28L-13 -25L-8 -28L-4 -22L5 -26L8 -18L16 -20L20 -15L26 -17L30 -12L37 -13L36 -5L42 1L36 6L39 11L32 14L30 20L23 19L19 24L9 21L7 27L0 24L-4 18L-13 21L-21 17L-28 19L-26 13L-36 10L-32 5L-40 4L-38 -2Z" transform="scale(1.11)" fill="none" stroke="#456552" stroke-width=".65" opacity="0.35"></path>
+                      <path d="M-43 -7L-38 -14L-32 -13L-34 -20L-26 -21L-23 -28L-13 -25L-8 -28L-4 -22L5 -26L8 -18L16 -20L20 -15L26 -17L30 -12L37 -13L36 -5L42 1L36 6L39 11L32 14L30 20L23 19L19 24L9 21L7 27L0 24L-4 18L-13 21L-21 17L-28 19L-26 13L-36 10L-32 5L-40 4L-38 -2Z" transform="scale(1.055)" fill="none" stroke="#456552" stroke-width=".65" opacity="0.47"></path>
+                      <path d="M-43 -7L-38 -14L-32 -13L-34 -20L-26 -21L-23 -28L-13 -25L-8 -28L-4 -22L5 -26L8 -18L16 -20L20 -15L26 -17L30 -12L37 -13L36 -5L42 1L36 6L39 11L32 14L30 20L23 19L19 24L9 21L7 27L0 24L-4 18L-13 21L-21 17L-28 19L-26 13L-36 10L-32 5L-40 4L-38 -2Z" fill="#b8b187" stroke="#515b40" stroke-width="1.1"></path>
+                      <path d="M-43 -7L-38 -14L-32 -13L-34 -20L-26 -21L-23 -28L-13 -25L-8 -28L-4 -22L5 -26L8 -18L16 -20L20 -15L26 -17L30 -12L37 -13L36 -5L42 1L36 6L39 11L32 14L30 20L23 19L19 24L9 21L7 27L0 24L-4 18L-13 21L-21 17L-28 19L-26 13L-36 10L-32 5L-40 4L-38 -2Z" fill="url(#map-w-hatch)"></path>
+                      <path d="M-43 -7L-38 -14L-32 -13L-34 -20L-26 -21L-23 -28L-13 -25L-8 -28L-4 -22L5 -26L8 -18L16 -20L20 -15L26 -17L30 -12L37 -13L36 -5L42 1L36 6L39 11L32 14L30 20L23 19L19 24L9 21L7 27L0 24L-4 18L-13 21L-21 17L-28 19L-26 13L-36 10L-32 5L-40 4L-38 -2Z" transform="scale(.91 .85)" fill="#d6c796" stroke="#62684b" stroke-width=".45" opacity=".86"></path>
+                      <path d="M-27 7L-17-8L-13-4L-6-16L4-4L10-9L24 8M-17-8L-13 6M-6-16L0 2M10-9L14 6M-22 8L-17 3L-14 6L-10 1M-1 5L5 0L8 4L13 2L15 6M-14 12Q-5 9 7 13" stroke="#626445" fill="none" stroke-width=".95" stroke-linejoin="round"></path>
+                      <path d="M-25 5L-17-8L-21 3L-17 1L-19 5M-9 0L-6-16L4-4L1 0L-6-10L-5-3ZM9-6L11-2L7 4L9-3" fill="#72734d" opacity=".78"></path>
+                      <path d="M-45 5L-40 7L-43 10L-46 9ZM27 -25L30-24L29-20L24-21ZM28 27L32 23L38 25L34 28Z" stroke="#526749" stroke-width=".6" fill="#aaa677"></path>
+                    </g>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#map-w-chart)"></rect>
+                  <rect width="100%" height="100%" fill="url(#map-w-waves)"></rect>
+                  <g fill="none" stroke="#516957" opacity=".26" stroke-width=".7">
+                    <path d="M-1100 0H1100" transform="translate(862 84) rotate(0)"></path>
+                    <path d="M-1100 0H1100" transform="translate(862 84) rotate(15)"></path>
+                    <path d="M-1100 0H1100" transform="translate(862 84) rotate(30)"></path>
+                    <path d="M-1100 0H1100" transform="translate(862 84) rotate(45)"></path>
+                    <path d="M-1100 0H1100" transform="translate(862 84) rotate(60)"></path>
+                    <path d="M-1100 0H1100" transform="translate(862 84) rotate(75)"></path>
+                    <path d="M-1100 0H1100" transform="translate(862 84) rotate(90)"></path>
+                    <path d="M-1100 0H1100" transform="translate(862 84) rotate(105)"></path>
+                    <path d="M-1100 0H1100" transform="translate(862 84) rotate(120)"></path>
+                    <path d="M-1100 0H1100" transform="translate(862 84) rotate(135)"></path>
+                    <path d="M-1100 0H1100" transform="translate(862 84) rotate(150)"></path>
+                    <path d="M-1100 0H1100" transform="translate(862 84) rotate(165)"></path>
+                  </g>
+                  <g opacity=".85">
+                    <use href="#map-w-land" transform="translate(34 -4) scale(2.3 2.8)"></use>
+                    <use href="#map-w-land" transform="translate(167 -6) rotate(7) scale(.93)"></use>
+                    <use href="#map-w-land" transform="translate(9 177) rotate(-13) scale(1.13 1.31)"></use>
+                    <use href="#map-w-land" transform="translate(95 413) rotate(-22) scale(2.3 1.5)"></use>
+                    <use href="#map-w-land" transform="translate(287 170) rotate(-15) scale(.8 .67)"></use>
+                    <use href="#map-w-land" transform="translate(535 36) rotate(-8) scale(1.85 1.45)"></use>
+                    <use href="#map-w-land" transform="translate(630 -9) scale(.9)"></use>
+                    <use href="#map-w-land" transform="translate(756 407) rotate(14) scale(1.78 1.32)"></use>
+                    <use href="#map-w-land" transform="translate(1010 327) rotate(10) scale(1.4 2.1)"></use>
+                    <use href="#map-w-land" transform="translate(975 158) scale(.7)"></use>
+                    <use href="#map-w-land" transform="translate(658 206) rotate(-17) scale(.68 .65)"></use>
+                    <use href="#map-w-land" transform="translate(677 224) scale(.33)"></use>
+                  </g>
+                  <g transform="translate(862 84) scale(.94)">
+                    <g stroke="#544f3b" stroke-width="1" fill="none">
+                      <circle r="51"></circle>
+                      <circle r="47"></circle>
+                      <circle r="42" stroke-dasharray="1 3.12" stroke-width="4"></circle>
+                      <circle r="36" stroke-width=".8"></circle>
+                      <g transform="rotate(0) scale(1)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#8f3a2a"></path>
+                      </g>
+                      <g transform="rotate(22.5) scale(0.41)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#405248"></path>
+                      </g>
+                      <g transform="rotate(45) scale(0.65)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#405248"></path>
+                      </g>
+                      <g transform="rotate(67.5) scale(0.41)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#405248"></path>
+                      </g>
+                      <g transform="rotate(90) scale(1)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#8f3a2a"></path>
+                      </g>
+                      <g transform="rotate(112.5) scale(0.41)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#405248"></path>
+                      </g>
+                      <g transform="rotate(135) scale(0.65)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#405248"></path>
+                      </g>
+                      <g transform="rotate(157.5) scale(0.41)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#405248"></path>
+                      </g>
+                      <g transform="rotate(180) scale(1)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#8f3a2a"></path>
+                      </g>
+                      <g transform="rotate(202.5) scale(0.41)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#405248"></path>
+                      </g>
+                      <g transform="rotate(225) scale(0.65)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#405248"></path>
+                      </g>
+                      <g transform="rotate(247.5) scale(0.41)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#405248"></path>
+                      </g>
+                      <g transform="rotate(270) scale(1)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#8f3a2a"></path>
+                      </g>
+                      <g transform="rotate(292.5) scale(0.41)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#405248"></path>
+                      </g>
+                      <g transform="rotate(315) scale(0.65)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#405248"></path>
+                      </g>
+                      <g transform="rotate(337.5) scale(0.41)">
+                        <path d="M0 -63L-9 -12L0 0L9 -12Z" fill="#e8d6ab"></path>
+                        <path d="M0 -63L0 0L9 -12Z" fill="#405248"></path>
+                      </g>
+                      <circle r="7" fill="#dfc693"></circle>
+                      <circle r="3" fill="#534d37"></circle>
+                      <path d="M-4-66C-10-68-9-74-4-71L0-83L4-71C9-74 10-68 4-66L0-68Z" fill="#92442f"></path>
+                    </g>
+                  </g>
+                  <g transform="translate(292 323) rotate(-4) scale(1.06)">
+                    <g stroke="#4b5245" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" fill="#ebdbb6">
+                      <path d="M-43 22Q-35 31-12 31L23 31Q39 29 44 11L35 9L31 2H5L0 12H-28L-39 8Z" fill="#ae6747"></path>
+                      <path d="M-40 15Q-10 25 14 16L40 15M-32 25Q-2 32 29 24" fill="none"></path>
+                      <path d="M-29 9V-5H28V5H-29Z" fill="#c3a876"></path>
+                      <path d="M-12-59V12M19-41V12M-44 7L-12-52L38 8M-39-4H11M6-6H38" fill="none"></path>
+                      <path d="M-40-42H8Q-2-26 9-7C-3-1-29-2-43-7Q-30-28-40-42Z"></path>
+                      <path d="M6-32H35Q30-20 38-8H9Q4-18 6-32Z" fill="#c1805a"></path>
+                      <path d="M-37-42L9-42M5-33L37-33M12-31Q11-21 15-9M23-31Q22-21 26-9M-36-38Q-30-22-37-8M-1-39Q-6-21 0-8" fill="none"></path>
+                      <path d="M-12-58C-22-63-26-53-34-57V-46Q-23-44-12-49ZM19-40Q10-45 4-40V-35Q10-37 19-35Z" fill="#4b5245"></path>
+                      <g transform="translate(-16 -23)">
+                        <path d="M-10-8L10 9M10-8L-10 9" stroke-width="3"></path>
+                        <path d="M-4 3C-13-7 7-12 7-2Q7 2 4 3V7H-4Z"></path>
+                        <path d="M-7-5Q-6-13 0-12Q7-12 7-5ZM-9-5H9" fill="#bf8f4f"></path>
+                        <circle cx="-3" cy="-1" r="1.4" fill="#4b5245"></circle>
+                        <circle cx="3" cy="-1" r="1.4" fill="#4b5245"></circle>
+                      </g>
+                      <path d="M-46-2L-40 3L-34-1L-34 6L-28 9L-35 13L-36 20L-43 16L-49 21L-50 14L-57 10L-51 6L-52 0Z" fill="#af6244"></path>
+                      <circle cx="-44" cy="9" r="7" fill="#d9ae61"></circle>
+                      <circle cx="-47" cy="7" r="1"></circle>
+                      <path d="M-50 11Q-45 13-42 10" fill="none"></path>
+                      <circle cx="-20" cy="19" r="3" fill="#e5cc93"></circle>
+                      <circle cx="-6" cy="19" r="3" fill="#e5cc93"></circle>
+                      <circle cx="8" cy="15" r="3" fill="#e5cc93"></circle>
+                      <circle cx="22" cy="15" r="3" fill="#e5cc93"></circle>
+                      <path d="M-61 29Q-49 26-39 32T-17 32T7 32T31 32T56 32 M-54 36Q-40 40-23 36M-15 40Q8 44 32 37M43 36H55M-71 32H-66M-35 43H-25" fill="none"></path>
+                    </g>
+                  </g>
+                  <g fill="none" stroke="#526b60" stroke-width="1" opacity=".48">
+                    <path d="M89 119q18-26 54-13t55-3m-111 9q18-24 55-12t43-2M474 396q20-18 58 1t73-2m-132 8q25-17 57 0t74-1"></path>
+                    <path d="M795 354 Q812 325 850 345T914 339M804 359Q817 337 853 353T912 348"></path>
+                  </g>
+                  <g class="chart-tracks" fill="none" stroke-linecap="round">
+                    <path d="M119 268 C127 172 216 242 257 112"></path>
+                    <path d="M257 112 C299 115 374 79 408 206"></path>
+                    <path d="M408 206 C498 164 450 298 561 321"></path>
+                    <path d="M561 321 C610 244 540 132 697 121"></path>
+                    <path d="M697 121 C747 205 832 114 868 235"></path>
+                  </g>
+                </svg>
+                <svg aria-hidden="true" class="chart-engraving chart-narrow" viewBox="0 0 300 540" preserveAspectRatio="none">
+                  <defs>
+                    <pattern id="map-m-hatch" width="4" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                      <path d="M.5 0V6" stroke="#565a38" opacity=".32" stroke-width=".7"></path>
+                    </pattern>
+                    <pattern id="map-m-chart" width="75" height="75" patternUnits="userSpaceOnUse">
+                      <path d="M75 0H0V75" stroke-width=".9" stroke="#4a695d" opacity=".35" fill="none"></path>
+                      <path d="M0 0V4M0 0H4M71 0H75M0 71V75" stroke="#445846" stroke-width="1.3" opacity=".45"></path>
+                    </pattern>
+                    <pattern id="map-m-waves" width="127" height="91" patternUnits="userSpaceOnUse">
+                      <path d="M20 32q4 3 8 0t8 0t8 0m-17 4q5 3 9 0m55 36q4 3 8 0t8 0" stroke="#577665" fill="none" opacity=".34" stroke-width=".9"></path>
+                    </pattern>
+                    <g id="map-m-land">
+                      <path d="M-43 -7L-38 -14L-32 -13L-34 -20L-26 -21L-23 -28L-13 -25L-8 -28L-4 -22L5 -26L8 -18L16 -20L20 -15L26 -17L30 -12L37 -13L36 -5L42 1L36 6L39 11L32 14L30 20L23 19L19 24L9 21L7 27L0 24L-4 18L-13 21L-21 17L-28 19L-26 13L-36 10L-32 5L-40 4L-38 -2Z" transform="scale(1.21)" fill="none" stroke="#456552" stroke-width=".65" opacity="0.23" stroke-dasharray="1.1 1.45"></path>
+                      <path d="M-43 -7L-38 -14L-32 -13L-34 -20L-26 -21L-23 -28L-13 -25L-8 -28L-4 -22L5 -26L8 -18L16 -20L20 -15L26 -17L30 -12L37 -13L36 -5L42 1L36 6L39 11L32 14L30 20L23 19L19 24L9 21L7 27L0 24L-4 18L-13 21L-21 17L-28 19L-26 13L-36 10L-32 5L-40 4L-38 -2Z" transform="scale(1.11)" fill="none" stroke="#456552" stroke-width=".65" opacity="0.35"></path>
+                      <path d="M-43 -7L-38 -14L-32 -13L-34 -20L-26 -21L-23 -28L-13 -25L-8 -28L-4 -22L5 -26L8 -18L16 -20L20 -15L26 -17L30 -12L37 -13L36 -5L42 1L36 6L39 11L32 14L30 20L23 19L19 24L9 21L7 27L0 24L-4 18L-13 21L-21 17L-28 19L-26 13L-36 10L-32 5L-40 4L-38 -2Z" transform="scale(1.055)" fill="none" stroke="#456552" stroke-width=".65" opacity="0.47"></path>
+                      <path d="M-43 -7L-38 -14L-32 -13L-34 -20L-26 -21L-23 -28L-13 -25L-8 -28L-4 -22L5 -26L8 -18L16 -20L20 -15L26 -17L30 -12L37 -13L36 -5L42 1L36 6L39 11L32 14L30 20L23 19L19 24L9 21L7 27L0 24L-4 18L-13 21L-21 17L-28 19L-26 13L-36 10L-32 5L-40 4L-38 -2Z" fill="#b8b187" stroke="#515b40" stroke-width="1.1"></path>
+                      <path d="M-43 -7L-38 -14L-32 -13L-34 -20L-26 -21L-23 -28L-13 -25L-8 -28L-4 -22L5 -26L8 -18L16 -20L20 -15L26 -17L30 -12L37 -13L36 -5L42 1L36 6L39 11L32 14L30 20L23 19L19 24L9 21L7 27L0 24L-4 18L-13 21L-21 17L-28 19L-26 13L-36 10L-32 5L-40 4L-38 -2Z" fill="url(#map-m-hatch)"></path>
+                      <path d="M-43 -7L-38 -14L-32 -13L-34 -20L-26 -21L-23 -28L-13 -25L-8 -28L-4 -22L5 -26L8 -18L16 -20L20 -15L26 -17L30 -12L37 -13L36 -5L42 1L36 6L39 11L32 14L30 20L23 19L19 24L9 21L7 27L0 24L-4 18L-13 21L-21 17L-28 19L-26 13L-36 10L-32 5L-40 4L-38 -2Z" transform="scale(.91 .85)" fill="#d6c796" stroke="#62684b" stroke-width=".45" opacity=".86"></path>
+                      <path d="M-27 7L-17-8L-13-4L-6-16L4-4L10-9L24 8M-17-8L-13 6M-6-16L0 2M10-9L14 6M-22 8L-17 3L-14 6L-10 1M-1 5L5 0L8 4L13 2L15 6M-14 12Q-5 9 7 13" stroke="#626445" fill="none" stroke-width=".95" stroke-linejoin="round"></path>
+                      <path d="M-25 5L-17-8L-21 3L-17 1L-19 5M-9 0L-6-16L4-4L1 0L-6-10L-5-3ZM9-6L11-2L7 4L9-3" fill="#72734d" opacity=".78"></path>
+                      <path d="M-45 5L-40 7L-43 10L-46 9ZM27 -25L30-24L29-20L24-21ZM28 27L32 23L38 25L34 28Z" stroke="#526749" stroke-width=".6" fill="#aaa677"></path>
+                    </g>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#map-m-chart)"></rect>
+                  <rect width="100%" height="100%" fill="url(#map-m-waves)"></rect>
+                  <g fill="none" stroke="#516957" opacity=".26" stroke-width=".7">
+                    <path d="M-1100 0H1100" transform="translate(255 156) rotate(0)"></path>
+                    <path d="M-1100 0H1100" transform="translate(255 156) rotate(15)"></path>
+                    <path d="M-1100 0H1100" transform="translate(255 156) rotate(30)"></path>
+                    <path d="M-1100 0H1100" transform="translate(255 156) rotate(45)"></path>
+                    <path d="M-1100 0H1100" transform="translate(255 156) rotate(60)"></path>
+                    <path d="M-1100 0H1100" transform="translate(255 156) rotate(75)"></path>
+                    <path d="M-1100 0H1100" transform="translate(255 156) rotate(90)"></path>
+                    <path d="M-1100 0H1100" transform="translate(255 156) rotate(105)"></path>
+                    <path d="M-1100 0H1100" transform="translate(255 156) rotate(120)"></path>
+                    <path d="M-1100 0H1100" transform="translate(255 156) rotate(135)"></path>
+                    <path d="M-1100 0H1100" transform="translate(255 156) rotate(150)"></path>
+                    <path d="M-1100 0H1100" transform="translate(255 156) rotate(165)"></path>
+                  </g>
+                  <g opacity=".85">
+                    <use href="#map-m-land" transform="translate(-6 155) rotate(-35) scale(.86)"></use>
+                    <use href="#map-m-land" transform="translate(302 55) rotate(-17) scale(.94)"></use>
+                    <use href="#map-m-land" transform="translate(8 320) rotate(-20) scale(1.13)"></use>
+                    <use href="#map-m-land" transform="translate(296 241) scale(.75)"></use>
+                    <use href="#map-m-land" transform="translate(291 420) scale(1.12)"></use>
+                    <use href="#map-m-land" transform="translate(-8 503) scale(1.26)"></use>
+                  </g>
+                  <g class="chart-tracks" fill="none" stroke-linecap="round">
+                    <path d="M47 55 C47 123 253 73 253 141"></path>
+                    <path d="M253 141 C253 209 47 159 47 227"></path>
+                    <path d="M47 227 C47 295 253 245 253 313"></path>
+                    <path d="M253 313 C253 381 47 331 47 399"></path>
+                    <path d="M47 399 C47 467 253 417 253 485"></path>
+                  </g>
+                </svg>
+                <button type="button" class="chart-port mark-home" style="--point-x:11.9%;--point-y:60.90909090909091%;--mobile-x:15.666666666666666%;--mobile-y:10.185185185185185%" data-port="home" aria-current="location">
+                  <span class="chart-pin" aria-hidden="true"><i></i></span>
+                  <span class="chart-caption"><strong>Home</strong><span>Foosha Village</span></span>
+                </button>
+                <button type="button" class="chart-port mark-about chart-port-end" style="--point-x:25.7%;--point-y:25.454545454545453%;--mobile-x:84.33333333333333%;--mobile-y:26.11111111111111%" data-port="about">
+                  <span class="chart-pin" aria-hidden="true"><i></i></span>
+                  <span class="chart-caption"><strong>About Me</strong><span>Ohara</span></span>
+                </button>
+                <button type="button" class="chart-port mark-skills" style="--point-x:40.8%;--point-y:46.81818181818181%;--mobile-x:15.666666666666666%;--mobile-y:42.03703703703703%" data-port="skills">
+                  <span class="chart-pin" aria-hidden="true"><i></i></span>
+                  <span class="chart-caption"><strong>Skills</strong><span>Water 7</span></span>
+                </button>
+                <button type="button" class="chart-port mark-experience chart-port-end" style="--point-x:56.1%;--point-y:72.95454545454545%;--mobile-x:84.33333333333333%;--mobile-y:57.96296296296296%" data-port="experience">
+                  <span class="chart-pin" aria-hidden="true"><i></i></span>
+                  <span class="chart-caption"><strong>Experience</strong><span>Wano Country</span></span>
+                </button>
+                <button type="button" class="chart-port mark-projects" style="--point-x:69.7%;--point-y:27.499999999999996%;--mobile-x:15.666666666666666%;--mobile-y:73.88888888888889%" data-port="projects">
+                  <span class="chart-pin" aria-hidden="true"><i></i></span>
+                  <span class="chart-caption"><strong>Projects</strong><span>Egghead Island</span></span>
+                </button>
+                <button type="button" class="chart-port mark-contact chart-port-end" style="--point-x:86.8%;--point-y:53.40909090909091%;--mobile-x:84.33333333333333%;--mobile-y:89.81481481481481%" data-port="contact">
+                  <span class="chart-pin" aria-hidden="true"><i></i></span>
+                  <span class="chart-caption"><strong>Contact</strong><span>Sabaody Archipelago</span></span>
+                </button>
+              </nav>
+              <div class="chart-key">
+                <span><i></i> You are here</span>
+                <span>Choose a port to set sail.</span>
+              </div>
+            </div>
+            <div class="chart-options">
+              <button data-action="explore">
+                <svg class="frame-icon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"></path>
+                  <circle cx="12" cy="12" r="4"></circle>
+                </svg>
+                Explore in 3D
+              </button>
+              <button data-action="motion"><span aria-hidden="true">Ⅱ</span>Pause voyage</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- World and model credits -->
+        <div hidden class="modal-backdrop" id="credits-dialog">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+            <button class="close" aria-label="Close dialog"><span></span><span></span></button>
+            <span class="eyebrow">THE WORLD BEHIND THE JOURNEY</span>
+            <h2 id="credits-title">Built with<br><em>a sense of adventure.</em></h2>
+            <p>An independent fan portfolio set in the world of One Piece. One Piece and its characters, locations and ship designs belong to their respective rights holders. This site is not affiliated with or endorsed by them.</p>
+            <h3>The Thousand Sunny</h3>
+            <p>“Thusand sunny” by <a href="https://sketchfab.com/3d-models/thusand-sunny-be2b9a66969a4dc694c7cc1628d64009" target="_blank" rel="noreferrer">Bagus Sujiwa</a>, used under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Adapted for scale, lighting, texture optimization and gentle animation.</p>
+            <p>Ship design checked against the <a href="https://tamashiiweb.com/item/13288/?wovn=en" target="_blank" rel="noreferrer">official Bandai reference photographs</a>. The stylized 3D route runs from Foosha Village through Ohara, Water 7, Wano Country and Egghead Island to the mangroves of Sabaody Archipelago.</p>
+            <p class="modal-note">The featured projects are design concepts. Their live demos use sample data.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="vendor/three.min.js"></script>
+    <script src="js/scene/waves.js"></script>
+    <script src="js/scene/course.js"></script>
+    <script src="js/scene/ship.js"></script>
+    <script src="js/scene/ocean.js"></script>
+    <script src="js/scene/islands.js"></script>
+    <script src="js/scene/world.js"></script>
+    <script src="js/portfolio.js"></script>
+  </body>
+</html>

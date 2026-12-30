@@ -1,0 +1,21 @@
+{
+  "assets": [
+    {
+      "file": "thousand-sunny.glb",
+      "title": "Thusand Sunny",
+      "author": "Bagus Sujiwa",
+      "author_url": "https://sketchfab.com/hobianimasi",
+      "source_url": "https://sketchfab.com/3d-models/thusand-sunny-be2b9a66969a4dc694c7cc1628d64009",
+      "license": "Creative Commons Attribution 4.0 International (CC BY 4.0)",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "download_source": "https://raw.githubusercontent.com/raymiesegars/thousand-sunny/main/public/models/thousand-sunny.glb",
+      "attribution": "Thusand Sunny by Bagus Sujiwa, licensed under CC BY 4.0. Texture atlas optimized for the web; original model geometry preserved on disk.",
+      "modifications": "Cropped unused texture atlas margins, rebased UV coordinates, and resampled texture to a 3072 by 2724 JPEG at quality 94. At runtime, the scene subdivides flag and sail surfaces for wind movement and bends the rigging. The original GLB geometry and skeleton are unchanged.",
+      "bytes": 6257096,
+      "triangles": 28063,
+      "texture_dimensions": [3072, 2724],
+      "reference_artwork": "https://one-piece.com/character/Thousand_Sunny/index.html",
+      "franchise_notice": "Unofficial fan art. One Piece and its ship design belong to Eiichiro Oda and the respective rights holders. The model's Creative Commons license is not a transfer of franchise rights."
+    }
+  ]
+}

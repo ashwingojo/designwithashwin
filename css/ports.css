@@ -1,0 +1,571 @@
+/* Full-bleed water keeps the same bounds at every port. Only the track
+   scrolls the document. Each island's content scrolls inside its own panel. */
+html {
+  scrollbar-width: none;
+  overflow-anchor: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+.world-layer,
+.world-shade {
+  width: 100%;
+  height: 100dvh;
+}
+.world-layer canvas {
+  width: 100%;
+  height: 100%;
+}
+main > .journey-section {
+  height: 100dvh;
+  padding: 0;
+}
+.port-popup {
+  --panel-height: min(46dvh, 368px);
+  --gutter: clamp(14px, 1.4vw, 21px);
+  position: fixed;
+  z-index: 3;
+  left: clamp(14px, calc(12vw - 13vh), min(4.5vw, 76px));
+  bottom: calc(env(safe-area-inset-bottom) + clamp(10px, 2vh, 24px));
+  width: min(760px, clamp(41vw, calc(62vw - 27vh), 46vw));
+  pointer-events: none;
+}
+.port-card,
+.port-reopen {
+  border: 1px solid #bed9e348;
+  color: #fff9ee;
+  background: linear-gradient(125deg, #0d2d46f7, #061b30fa 84%);
+  box-shadow:
+    0 14px 40px #05182942,
+    0 2px 8px #04203133;
+  backdrop-filter: blur(18px);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 180ms ease-out,
+    transform 225ms ease-out,
+    visibility 0s linear 225ms;
+}
+.port-popup[data-open='true'][data-closed='false'] .port-card,
+.port-popup[data-open='true'][data-closed='true'] .port-reopen {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+.port-card {
+  border-radius: 17px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  max-height: var(--panel-height);
+}
+.port-bar,
+.port-caption,
+.port-reopen {
+  display: flex;
+  align-items: center;
+}
+.port-bar {
+  flex: none;
+  justify-content: space-between;
+  padding: 0 6px 0 var(--gutter);
+  gap: 5px;
+  background: #14344d55;
+  border-bottom: 1px solid #d4ecff16;
+}
+.port-caption {
+  gap: 9px;
+  font-size: 0.75rem;
+  letter-spacing: 0.116em;
+  text-transform: uppercase;
+  color: var(--gold);
+  line-height: 1.3;
+  font-weight: 650;
+}
+.port-caption svg,
+.port-reopen svg {
+  flex: none;
+  color: var(--gold);
+}
+.port-dismiss {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #eff7fd;
+}
+.port-dismiss:hover,
+.port-dismiss:focus-visible {
+  color: var(--gold);
+  background: #d5edff16;
+}
+.port-dismiss:focus-visible,
+.port-scroll:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: -5px;
+}
+.port-reopen {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  gap: 11px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  padding: 10px 17px;
+  min-height: 46px;
+  border-radius: 24px;
+}
+.port-reopen:hover {
+  border-color: var(--gold);
+}
+.port-scroll {
+  container-type: inline-size;
+  padding: 12px var(--gutter) 15px;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d6bc82a8 transparent;
+  overflow-anchor: none;
+  scroll-padding-block: 14px;
+  text-align: left;
+}
+.port-scroll :is(.section-intro, .work-intro, .contact-inner) {
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  text-shadow: none;
+}
+.journey-section .port-scroll :is(.section-intro, .work-intro, .contact-inner) h2 {
+  font-size: clamp(1.9rem, 5.6cqw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: 0.025em;
+  margin: 0 0 6px;
+  text-wrap: balance;
+}
+.port-scroll h2:focus,
+.hero h1:focus {
+  outline: none;
+}
+.port-scroll :is(.section-intro, .work-intro) > p,
+.port-scroll .about-copy p:not(.lead),
+.port-scroll .timeline article p,
+.port-scroll .skill-content p {
+  font-size: 1rem;
+  line-height: 1.45;
+  margin-bottom: 10px;
+  text-shadow: none;
+  color: #d4e4ed;
+}
+.port-scroll :is(.about-layout, .skills-board) {
+  width: 100%;
+  max-width: none;
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+.port-scroll .about-copy {
+  padding: 0;
+}
+.port-scroll .about-copy .lead {
+  margin: 0 0 8px;
+  font-size: 1.06rem;
+  line-height: 1.4;
+  color: var(--gold);
+}
+.port-scroll .about-copy blockquote {
+  margin: 10px 0;
+  font-size: 1rem;
+}
+.port-scroll .experience-inline {
+  gap: 14px;
+}
+.port-scroll .experience-inline strong {
+  font-size: 2.65rem;
+}
+.port-scroll .experience-inline p {
+  margin: 0;
+}
+.port-scroll .wanted-poster {
+  order: 1;
+  max-width: 184px;
+  margin: 10px auto;
+}
+.port-scroll .skill-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  overflow: visible;
+}
+.port-scroll .skill-tabs button {
+  justify-content: center;
+  text-align: center;
+  min-width: 0;
+  white-space: normal;
+  font-size: 0.875rem;
+  border: 1px solid #d1e6fc44;
+  border-radius: 7px;
+  padding: 7px 11px;
+  min-height: 39px;
+}
+.port-scroll .skill-tabs button.selected {
+  border-color: #ffd37399;
+  color: var(--gold);
+  background: #ffd37311;
+}
+.port-scroll .skill-tabs button svg {
+  display: none;
+}
+.port-scroll .skill-content {
+  padding: 0;
+  min-height: 0;
+}
+.port-scroll :is(.skill-content, .timeline) .eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.09em;
+}
+.port-scroll .skill-content h3 {
+  margin: 4px 0 6px;
+  font-size: 1.5rem;
+}
+.port-scroll .skills-board .skill-content ul {
+  padding: 0;
+  font-size: 0.895rem;
+}
+.port-scroll .about-practice {
+  order: 2;
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.port-scroll .about-practice h3 {
+  font-size: 1.35rem;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.port-scroll .about-practice p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0;
+}
+.port-scroll .experience-inline p:not(.lead) {
+  margin: 0;
+}
+.port-scroll .career-intro,
+.contact-heading,
+.contact-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.journey-section .port-scroll :is(.career-intro, .contact-heading) h2 {
+  margin: 0;
+}
+.career-tabs {
+  display: flex;
+  border: 1px solid #89b5cd5c;
+  border-radius: 9px;
+  background: #0317299c;
+  padding: 3px;
+  gap: 2px;
+}
+.career-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 6px;
+  min-height: 36px;
+  color: #d5e3ef;
+  font-size: 0.875rem;
+  font-weight: 650;
+  padding: 6px 12px;
+}
+.career-tabs button svg {
+  width: 17px;
+}
+.career-tabs button:is(:hover, :focus-visible) {
+  background: #bad9f01c;
+  color: var(--gold);
+}
+.career-tabs button[aria-selected='true'] {
+  color: #081c32;
+  background: var(--gold);
+}
+.port-scroll .timeline {
+  margin: 18px 0 0 6px;
+  padding-left: 20px;
+}
+.port-scroll .timeline article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 3px 12px;
+  padding-bottom: 12px;
+}
+.port-scroll .timeline article:last-child {
+  padding-bottom: 0;
+}
+.port-scroll .timeline-dot {
+  left: -25px;
+  top: 6px;
+}
+.port-scroll .timeline .eyebrow,
+.career-date {
+  font-size: .875rem;
+  letter-spacing: .015em;
+  line-height: 1.4;
+}
+.career-date {
+  grid-area: 1 / 2;
+  color: #afcfdf;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.port-scroll .timeline h3 {
+  font-size: 1.4rem;
+  margin: 0;
+}
+.port-scroll .timeline .eyebrow + .career-date + h3,
+.port-scroll .timeline article p {
+  grid-column: 1 / -1;
+}
+.port-scroll .timeline article p {
+  margin: 0;
+  line-height: 1.35;
+}
+.port-scroll .contact-inner {
+  display: grid;
+  align-items: center;
+  gap: 12px 20px;
+}
+.contact-heading .button.gold {
+  border-radius: 7px;
+  padding: 10px 17px;
+  gap: 9px;
+  min-height: 42px;
+  text-align: center;
+}
+.contact-heading .button svg,
+.contact-details svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.65;
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+.contact-details {
+  display: grid;
+  gap: 2px;
+}
+.contact-details :is(a, p),
+.contact-end a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  color: #eef7ff;
+  min-height: 34px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.contact-details svg, .contact-end svg {
+  color: var(--gold);
+}
+.contact-inner a:not(.button):is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--gold);
+}
+.contact-end {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.port-scroll .contact-inner .world-credits,
+.contact-end a {
+  font-size: .875rem;
+  min-height: 36px;
+  margin: 0;
+  padding: 5px 0;
+}
+.contact-end a {
+  gap: 5px;
+}
+.contact-end svg {
+  width: 23px;
+}
+@container (width < 410px) {
+  .career-tabs { width: 100%; }
+  .career-tabs button { flex: 1; }
+  .port-scroll .timeline article { display: flex; flex-direction: column; }
+  .career-date { order: -1; font-size: .8125rem; }
+  .contact-heading .button.gold { padding: 8px 12px; gap: 7px; }
+  .port-scroll .contact-inner { gap: 8px; }
+}
+@container (width < 305px) {
+  .contact-heading .button svg, .contact-end svg { display: none; }
+  .contact-end { gap: 4px; }
+}
+.port-scroll .skills-board {
+  border-top: 0;
+}
+.port-scroll .skill-content p {
+  max-width: none;
+}
+.port-scroll .skill-content ul {
+  margin: 0;
+}
+@container (min-width: 530px) {
+  .port-scroll .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 28%;
+    align-items: start;
+    gap: 18px;
+  }
+  .port-scroll .about-practice {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .port-scroll .contact-inner {
+    grid-template-columns: 38% 1fr;
+    padding-top: 6px;
+  }
+  .contact-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .contact-details {
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+  }
+  .port-scroll .wanted-poster {
+    padding: 11px 8px;
+  }
+  .port-scroll .poster-top {
+    font-size: 2rem;
+  }
+  .port-scroll .wanted-poster > strong {
+    font-size: 1.2rem;
+  }
+}
+@container (min-width: 400px) {
+  .port-scroll .skill-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (min-width: 590px) {
+  .port-scroll .skills-board {
+    display: grid;
+    grid-template-columns: 160px minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+  }
+  .port-scroll .skill-tabs {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .port-scroll .skill-tabs button {
+    justify-content: flex-start;
+    text-align: left;
+    min-height: 36px;
+    padding-block: 5px;
+  }
+}
+/* In portrait or a nearly square window, use the water below the ship. */
+@media (max-aspect-ratio: 11/10), (max-width: 650px) {
+  .port-popup {
+    --gutter: 17px;
+    --panel-height: min(33dvh, 336px);
+    inset-inline: 10px;
+    width: min(760px, calc(100% - 20px));
+    margin-inline: auto;
+    bottom: calc(env(safe-area-inset-bottom) + 14px);
+  }
+  .port-scroll {
+    padding-block: 10px 13px;
+  }
+  .port-reopen {
+    width: fit-content;
+    margin-inline: auto;
+    right: 0;
+  }
+  .port-caption {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    gap: 6px;
+  }
+}
+@media (max-width: 500px) and (orientation: portrait) {
+  .port-popup {
+    --panel-height: 34dvh;
+    --gutter: 13px;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .port-popup {
+    --gutter: 14px;
+    --panel-height: 49dvh;
+    left: 12px;
+    right: auto;
+    margin: 0;
+    width: min(46vw, 500px);
+    bottom: calc(env(safe-area-inset-bottom) + 10px);
+  }
+  .port-bar {
+    padding-block: 0;
+  }
+  .port-dismiss {
+    width: 36px;
+    height: 36px;
+  }
+  .port-scroll {
+    padding-block: 10px;
+  }
+  .journey-section .port-scroll :is(.section-intro, .work-intro, .contact-inner) h2 {
+    font-size: 1.37rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .port-card,
+  .port-reopen {
+    transition: none;
+  }
+}
+
+@media (max-height: 550px) and (orientation: landscape) {
+  .port-caption { font-size: .75rem; letter-spacing: .04em; gap: 4px; }
+}
+@media (max-height: 550px) and (orientation: landscape),
+       (max-width: 759px) and (min-aspect-ratio: 1/1) {
+  main > .hero {
+    padding: 0 max(4.5vw, env(safe-area-inset-right)) calc(5.6dvh + env(safe-area-inset-bottom)) max(4.5vw, env(safe-area-inset-left));
+  }
+  .hero .hero-copy { width: 53%; }
+  .hero .hero-copy h1 { font-size: min(4.55vw, 8.15dvh); margin-bottom: 12px; }
+  .hero-location { font-size: .74rem; }
+  .hero .eyebrow { font-size: .82rem; margin-bottom: 9px; }
+  .world-shade[data-section='home']::before {
+    background: radial-gradient(ellipse 61% 74% at 8% 88%, #052748bd, #04315a88 50%, transparent 100%);
+  }
+}
+
+/* Static panels and dialogs remain in the document between visits. */
+[hidden] { display: none !important; }

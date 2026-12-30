@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#061b30" />
+    <meta name="description" content="A desktop and mobile dashboard for planning the week and choosing the next task." />
+    <title>Orbit — Live demo · Pauldhinakaran (Ashwin)</title>
+    <link rel="icon" href="../../../compass.svg" />
+
+    <link rel="stylesheet" href="../../../css/fonts.css" />
+    <link rel="stylesheet" href="../../../css/live.css" />
+    <link rel="stylesheet" href="orbit.css" />
+    <script defer src="demo.js"></script>
+  </head>
+  <body>
+    <div id="root" data-project="orbit">
+      <header class="live-header">
+        <a href="../index.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 12H4m7-7-7 7 7 7"></path>
+          </svg>
+          Back to project
+        </a>
+        <div>
+          <svg width="38" height="38" viewBox="-32 -32 64 64" fill="none" aria-hidden="true">
+            <g transform="rotate(0)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(45)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(90)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(135)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(180)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(225)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(270)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(315)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <circle r="18.7" stroke="currentColor" stroke-width="5"></circle>
+            <circle r="18.7" stroke="#9e641f" stroke-width="1.3"></circle>
+            <circle r="20.7" stroke="#fff0ad"></circle>
+            <circle r="6.2" fill="#17354a" stroke="currentColor" stroke-width="2.8"></circle>
+            <circle r="2.6" fill="#ffe69c"></circle>
+          </svg>
+          <strong>Orbit</strong>
+          <span>Live demo</span>
+        </div>
+      </header>
+      <main>
+        <div class="orb-planner">
+          <div class="orb-sheet">
+            <div class="orb-toolbar">
+              <div class="orb-name">
+                <b>O.</b>
+                Orbit
+              </div>
+              <button class="orb-start-over" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4.2 10A8 8 0 1 1 5 16"></path></svg>
+                Reset week
+              </button>
+              <div class="orb-reset" hidden="">
+                <span>Restore the sample week?</span>
+                <button type="button" class="orb-restore">Restore</button>
+                <button type="button" class="orb-cancel">Cancel</button>
+              </div>
+            </div>
+            <div class="orb-layout">
+              <div class="orb-week">
+                <div class="orb-title">
+                  <span class="orb-kicker">A little more clarity</span>
+                  <h1>
+                    Your world.
+                    <br />
+                    In balance.
+                  </h1>
+                  <svg class="orb-system" viewBox="0 0 150 150" aria-hidden="true">
+                    <circle cx="75" cy="75" r="54" fill="#d7eae0"></circle>
+                    <circle cx="75" cy="75" r="32" fill="#89b7a3"></circle>
+                    <circle cx="75" cy="75" r="16" fill="#204f40"></circle>
+                    <g transform="rotate(-38 75 75)">
+                      <ellipse cx="75" cy="75" rx="82" ry="24" fill="none" stroke="#204f40" stroke-width="1.5"></ellipse>
+                      <circle cx="123" cy="94.5" r="8" fill="#e9a660"></circle>
+                    </g>
+                  </svg>
+                </div>
+                <div class="orb-week-title">
+                  <h2>This week</h2>
+                  <span></span>
+                </div>
+                <div class="orb-chart" role="group" aria-label="Select a day to view its tasks">
+                  <button type="button" aria-pressed="false" aria-label="Monday, 2 of 3 tasks completed">
+                    <span class="orb-tower" aria-hidden="true">
+                      <span style="height: 60%"><i style="height: 66.66666666666666%"></i></span>
+                    </span>
+                    <span class="orb-day">Mon</span>
+                  </button>
+                  <button type="button" aria-pressed="false" aria-label="Tuesday, 3 of 4 tasks completed">
+                    <span class="orb-tower" aria-hidden="true">
+                      <span style="height: 80%"><i style="height: 75%"></i></span>
+                    </span>
+                    <span class="orb-day">Tue</span>
+                  </button>
+                  <button type="button" aria-pressed="true" aria-label="Wednesday, 2 of 5 tasks completed">
+                    <span class="orb-tower" aria-hidden="true">
+                      <span style="height: 100%"><i style="height: 40%"></i></span>
+                    </span>
+                    <span class="orb-day">Wed</span>
+                  </button>
+                  <button type="button" aria-pressed="false" aria-label="Thursday, 1 of 4 tasks completed">
+                    <span class="orb-tower" aria-hidden="true">
+                      <span style="height: 80%"><i style="height: 25%"></i></span>
+                    </span>
+                    <span class="orb-day">Thu</span>
+                  </button>
+                  <button type="button" aria-pressed="false" aria-label="Friday, 2 of 5 tasks completed">
+                    <span class="orb-tower" aria-hidden="true">
+                      <span style="height: 100%"><i style="height: 40%"></i></span>
+                    </span>
+                    <span class="orb-day">Fri</span>
+                  </button>
+                  <button type="button" aria-pressed="false" aria-label="Saturday, 1 of 3 tasks completed">
+                    <span class="orb-tower" aria-hidden="true">
+                      <span style="height: 60%"><i style="height: 33.33333333333333%"></i></span>
+                    </span>
+                    <span class="orb-day">Sat</span>
+                  </button>
+                  <button type="button" aria-pressed="false" aria-label="Sunday, 0 of 2 tasks completed">
+                    <span class="orb-tower" aria-hidden="true">
+                      <span style="height: 40%"><i style="height: 0%"></i></span>
+                    </span>
+                    <span class="orb-day">Sun</span>
+                  </button>
+                </div>
+                <div class="orb-legend">
+                  <span>Completed</span>
+                  <span>Remaining</span>
+                </div>
+              </div>
+              <div class="orb-list">
+                <div class="orb-day-summary">
+                  <div>
+                    <span class="orb-kicker"></span>
+                    <h2>Wednesday</h2>
+                    <p aria-live="polite">2 of 5 tasks complete</p>
+                  </div>
+                  <div class="orb-ring" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" fill="none" stroke-width="9">
+                      <circle cx="50" cy="50" r="44" stroke="#dbeae0"></circle>
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="44"
+                        stroke="#30775e"
+                        stroke-linecap="round"
+                        pathLength="100"
+                        stroke-dasharray="40 100"
+                        transform="rotate(-90 50 50)"
+                      ></circle>
+                    </svg>
+                    <b>40%</b>
+                  </div>
+                </div>
+                <div class="orb-next" aria-live="polite">
+                  <span class="orb-kicker">Up next</span>
+                  <strong>Test the prototype</strong>
+                </div>
+                <ul></ul>
+                <template id="orb-task">
+                  <li>
+                    <label>
+                      <input type="checkbox" />
+                      <span></span>
+                    </label>
+                    <button type="button">
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg>
+                    </button>
+                  </li>
+                </template>
+                <form>
+                  <input aria-label="New task for Wednesday" maxlength="100" placeholder="Add a task" value="" />
+                  <button disabled="" type="submit">Add</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

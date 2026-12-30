@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="600" viewBox="0 0 900 600">
+<title>Sprig Parade — Seed packet and stationery</title>
+<defs>
+  <linearGradient id="ground" x1="0" y1="0" x2="1" y2=".72">
+    <stop stop-color="#24745b"/><stop offset="1" stop-color="#04382e"/>
+  </linearGradient>
+  <linearGradient id="paper" x1="0" y1=".1" x2=".9" y2=".95">
+    <stop stop-color="#fff" stop-opacity=".2"/><stop offset=".58" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#56271c" stop-opacity=".13"/>
+  </linearGradient>
+  <filter id="shadow" x="-45%" y="-45%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+  <path id="petal" d="M0 -20C-25 -34 -34 -81 0 -81C34 -81 25 -34 0 -20Z"/>
+  <g id="petals">
+    <use xlink:href="#petal"/>
+    <use xlink:href="#petal" transform="rotate(36)"/>
+    <use xlink:href="#petal" transform="rotate(72)"/>
+    <use xlink:href="#petal" transform="rotate(108)"/>
+    <use xlink:href="#petal" transform="rotate(144)"/>
+    <use xlink:href="#petal" transform="rotate(180)"/>
+    <use xlink:href="#petal" transform="rotate(216)"/>
+    <use xlink:href="#petal" transform="rotate(252)"/>
+    <use xlink:href="#petal" transform="rotate(288)"/>
+    <use xlink:href="#petal" transform="rotate(324)"/>
+  </g>
+  <g id="bloom">
+    <use xlink:href="#petals"/>
+    <circle r="30" fill="#f4f79c"/>
+    <g fill="#082f23">
+      <ellipse cx="-10" cy="-6" rx="3.5" ry="8"/>
+      <ellipse cx="7" cy="-6" rx="3.5" ry="8"/>
+      <path d="M-16 6Q-2 27 14 5" fill="none" stroke="#082f23" stroke-linecap="round" stroke-width="3"/>
+    </g>
+  </g>
+  <path id="leaf" d="M0 0Q-12 -70 78 -74Q74 -3 7 0L47 -44Z"/>
+  <g id="plant" stroke="#143d29" fill="#143d29">
+    <path d="M0 0C71 73 -63 112 -22 199" fill="none" stroke-width="10"/>
+    <use xlink:href="#leaf" transform="translate(6 91) scale(-1 1) rotate(-8)"/>
+    <use xlink:href="#leaf" transform="translate(-25 150) scale(1.26) rotate(12)"/>
+    <use xlink:href="#leaf" transform="translate(-28 173) scale(-.82 .75) rotate(17)"/>
+  </g>
+  <clipPath id="face"><rect width="315" height="457" rx="4"/></clipPath>
+</defs>
+<rect width="900" height="600" fill="url(#ground)"/>
+<g opacity=".21" fill="#79a741">
+  <use xlink:href="#leaf" transform="translate(-32 159) scale(3.5) rotate(-13)"/>
+  <use xlink:href="#leaf" transform="translate(825 652) scale(3.2) rotate(-4)"/>
+  <use xlink:href="#leaf" transform="translate(418 -40) scale(2.9) rotate(99)"/>
+  <use xlink:href="#leaf" transform="translate(-82 593) scale(4) rotate(18)"/>
+</g>
+<g font-family="Arial,sans-serif" font-weight="700" fill="#12382a">
+  <g transform="translate(512 54) rotate(11 157 228)">
+    <rect x="14" y="19" width="315" height="457" fill="#011811" filter="url(#shadow)" opacity=".8"/>
+    <rect y="4" width="315" height="457" rx="4" fill="#8bad5c"/>
+    <g clip-path="url(#face)">
+      <rect width="315" height="457" fill="#e6f688"/>
+      <path d="M0 282H315V377H0Z" fill="#97c446"/>
+      <g fill="#153d28">
+        <path d="M50 397Q63 314 55 202M156 408Q179 290 153 150M271 395Q224 325 249 248" fill="none" stroke="#153d28" stroke-width="9"/>
+        <use xlink:href="#leaf" transform="translate(59 327) scale(-1.1) rotate(82)"/>
+        <use xlink:href="#leaf" transform="translate(165 314) scale(-1.1 1.5)"/>
+        <use xlink:href="#leaf" transform="translate(161 276) scale(1 1.65)"/>
+        <use xlink:href="#leaf" transform="translate(160 381) scale(-1 1)"/>
+        <use xlink:href="#leaf" transform="translate(254 358) scale(-.8 .97)"/>
+        <use xlink:href="#leaf" transform="translate(254 354) rotate(14)"/>
+      </g>
+      <use xlink:href="#bloom" transform="translate(45 208) rotate(-16) scale(.91)" fill="#ff592f"/>
+      <use xlink:href="#bloom" transform="translate(241 241) rotate(12) scale(.98)" fill="#ac91fa"/>
+      <use xlink:href="#bloom" transform="translate(156 119) rotate(3) scale(1.11)" fill="#fa94bb"/>
+      <rect x="0" y="374" width="315" height="83" fill="#153d28"/>
+      <path d="M0 26H315" stroke="#183e31" stroke-opacity=".5" stroke-dasharray="3 3"/>
+      <text x="157" y="19" font-size="11" letter-spacing="3" text-anchor="middle">SPRIG PARADE</text>
+      <text x="157" y="413" font-family="Georgia, serif" font-size="35" letter-spacing="-1" text-anchor="middle" fill="#eef69a">Meadow mix</text>
+      <text x="157" y="439" font-size="12" letter-spacing="2.5" text-anchor="middle" fill="#eef69a">WILDFLOWER SEEDS</text>
+      <rect width="315" height="457" fill="url(#paper)"/>
+    </g>
+  </g>
+  <g transform="translate(66 68) rotate(-7 222 231)">
+    <rect x="10" y="20" width="439" height="459" fill="#051f1b" filter="url(#shadow)" opacity=".7"/>
+    <rect width="439" height="463" fill="#c9527d"/>
+    <rect width="439" height="459" fill="#ffb1d3"/>
+    <rect width="439" height="459" fill="url(#paper)"/>
+    <rect x="13" y="13" width="413" height="433" rx="4" fill="none" stroke="#c7567b" stroke-width="1.25"/>
+    <g text-anchor="middle">
+      <text x="219" y="41" font-size="13" letter-spacing="3.4">THE LITTLE SEED SHOP</text>
+      <text x="211" y="167" font-family="Georgia, serif" font-size="152" textLength="357" lengthAdjust="spacingAndGlyphs" letter-spacing="-11">Sprig</text>
+      <text x="223" y="241" font-size="46" letter-spacing="10">PARADE</text>
+      <path d="M48 264H390" stroke="#bc6887" stroke-width="1.5"/>
+      <text x="220" y="421" font-size="15" letter-spacing="1.9">SMALL SEEDS, BIG BLOOMS</text>
+    </g>
+    <g transform="translate(224 310) scale(.42)">
+      <use xlink:href="#plant"/>
+      <use xlink:href="#bloom" fill="#f95028" transform="rotate(-12)"/>
+    </g>
+    <g transform="translate(113 322) rotate(-15) scale(.34)">
+      <use xlink:href="#plant"/>
+      <use xlink:href="#bloom" fill="#fffde1" transform="rotate(9)"/>
+    </g>
+    <g transform="translate(320 324) rotate(8) scale(.34)">
+      <use xlink:href="#plant"/>
+      <use xlink:href="#bloom" fill="#86ae39" transform="rotate(8)"/>
+    </g>
+  </g>
+</g>
+<g transform="translate(512 332) rotate(16) scale(1.09)">
+  <circle cx="5" cy="8" r="76" fill="#062c1f" filter="url(#shadow)" opacity=".6"/>
+  <use xlink:href="#petals" fill="#fff3d6" stroke="#fff3d6" stroke-width="10" stroke-linejoin="round"/>
+  <circle r="28" fill="#fff3d6"/>
+  <use xlink:href="#bloom" fill="#ff622a"/>
+</g>
+</svg>

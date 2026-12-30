@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" fill="#17274a" font-family="Arial, Helvetica, sans-serif">
+  <title>Little Wins — weekly habits and a daily checklist</title>
+  <defs>
+    <linearGradient id="sky" x2=".4" y2="1"><stop stop-color="#97cbfe"/><stop offset="1" stop-color="#dceefa"/></linearGradient>
+    <filter id="soft" x="-.3" y="-.25" width="1.65" height="1.6"><feDropShadow dx="1" dy="13" stdDeviation="10" flood-color="#142f75" flood-opacity=".22"/></filter>
+    <g id="yes">
+      <circle r="15" fill="#284bcb"/>
+      <path d="M-6 0l4 4 8-9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="no"><circle r="14" stroke="#7391d5" stroke-width="2" fill="none"/></g>
+    <g id="sun">
+      <path d="M0 119L21 93L52 107L59 74L93 74L86 41L116 26L95 0L116 -26L86 -41L93 -74L59 -74L52 -107L21 -93L0 -119L-21 -93L-52 -107L-59 -74L-93 -74L-86 -41L-116 -26L-95 0L-116 26L-86 41L-93 74L-59 74L-52 107L-21 93Z" stroke="#ffcd2b" stroke-width="14" stroke-linejoin="round" fill="#ffcd2b"/>
+      <g fill="#17274a"><ellipse cx="-24" cy="-10" rx="7" ry="16"/><ellipse cx="24" cy="-10" rx="7" ry="16"/></g>
+      <g fill="#ff8c4a"><ellipse cx="-53" cy="11" rx="14" ry="8"/><ellipse cx="53" cy="11" rx="14" ry="8"/></g>
+      <path d="M-35 16Q0 66 35 16" fill="none" stroke="#17274a" stroke-width="7" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="900" height="600" fill="url(#sky)"/>
+  <path d="M0 457Q280 204 589 399T900 300V600H0Z" fill="#91bcff"/>
+  <path d="M0 325Q270 590 527 432T900 473V600H0Z" fill="#5274e8"/>
+  <g transform="translate(120 28) rotate(4 155 270)">
+    <rect width="314" height="540" rx="48" fill="#162552" filter="url(#soft)"/>
+    <rect x="7" y="7" width="300" height="526" rx="41" fill="#fffdf8"/>
+    <text x="35" y="33" font-size="13" font-weight="bold">9:41</text>
+    <rect x="114" y="16" width="86" height="20" rx="10"/>
+    <path d="M238 32v-4h3v4zm5 0v-6h3v6zm5 0v-9h3v9zm5 0V21h3v11z"/>
+    <rect x="262" y="23" width="16" height="9" rx="2"/>
+    <g font-weight="bold"><text x="29" y="89" font-size="38" letter-spacing="-2">Today</text>
+      <rect x="250" y="57" width="36" height="36" rx="18" fill="#edf0ff"/><path d="M268 67v16M260 75h16" stroke="#294797" stroke-width="2.4"/>
+    </g>
+    <rect x="26" y="110" width="262" height="116" rx="20" fill="#284bcb"/>
+    <use href="#sun" transform="translate(226 168) scale(.37) rotate(15)"/>
+    <text x="44" y="168" font-size="40" fill="#fff" font-weight="bold" letter-spacing="-2">2 of 4</text>
+    <text x="45" y="197" font-size="15" fill="#fff">Habits complete</text>
+    <g font-size="17" font-weight="bold">
+      <rect x="26" y="243" width="262" height="53" rx="16" fill="#d1f5e5"/><text x="89" y="276">Walk outside</text>
+      <rect x="26" y="305" width="262" height="53" rx="16" fill="#ffead1"/><text x="89" y="338">Read</text>
+      <rect x="26" y="367" width="262" height="53" rx="16" fill="#e7e6ff"/><text x="89" y="400">Stretch</text>
+      <rect x="26" y="429" width="262" height="53" rx="16" fill="#ffe1ef"/><text x="89" y="462">Write a note</text>
+    </g>
+    <use href="#yes" x="256" y="270"/><use href="#yes" x="256" y="332"/><use href="#no" x="256" y="394"/><use href="#no" x="256" y="456"/>
+    <path d="M50 282Q35 255 72 255Q73 289 50 282Z" fill="#168b69"/><path d="M46 284l18-19" stroke="#d1f5e5" stroke-width="2"/>
+    <path d="M46 318H69V345H46Q42 345 42 340V323Q42 318 46 318" fill="#ee7541"/><path d="M47 341h22" stroke="white" stroke-width="3"/>
+    <path d="M48 395Q33 372 56 385Q79 372 65 395Q79 415 56 404Q33 415 48 395" fill="#7664de"/>
+    <path d="M43 469l3-11 19-19 9 9-20 19z" fill="#e16b9d"/>
+    <rect x="111" y="511" width="92" height="5" rx="3"/>
+  </g>
+  <g transform="translate(623 142) rotate(-11)"><use href="#sun" transform="scale(.88)"/></g>
+  <g transform="translate(465 244) rotate(-7 175 130)">
+    <rect width="355" height="246" rx="35" fill="#fffdf8" filter="url(#soft)"/>
+    <text x="25" y="59" font-size="43" font-weight="bold" letter-spacing="-2.5" fill="#2445bd">Little Wins</text>
+    <text x="26" y="91" font-size="18" font-weight="bold">Your weekly progress</text>
+    <g fill="#dce6ff">
+      <rect x="26" y="112" width="31" height="74" rx="15.5"/><rect x="71" y="112" width="31" height="74" rx="15.5"/><rect x="116" y="112" width="31" height="74" rx="15.5"/><rect x="161" y="112" width="31" height="74" rx="15.5"/><rect x="206" y="112" width="31" height="74" rx="15.5"/><rect x="251" y="112" width="31" height="74" rx="15.5"/><rect x="296" y="112" width="31" height="74" rx="15.5"/>
+    </g>
+    <g fill="#2d52ce"><rect x="26" y="129" width="31" height="57" rx="15.5"/><rect x="71" y="149" width="31" height="37" rx="15.5"/><rect x="116" y="112" width="31" height="74" rx="15.5"/><rect x="161" y="129" width="31" height="57" rx="15.5"/><rect x="206" y="149" width="31" height="37" rx="15.5" fill="#ffbb0a"/></g>
+    <g font-size="15" font-weight="bold" text-anchor="middle"><text x="41" y="213">M</text><text x="86" y="213">T</text><text x="131" y="213">W</text><text x="176" y="213">T</text><text x="221" y="213">F</text><text x="266" y="213">S</text><text x="311" y="213">S</text></g>
+  </g>
+</svg>

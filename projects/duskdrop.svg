@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="600" viewBox="0 0 900 600">
+<title>Duskdrop — Two roasts at dusk</title>
+<defs>
+  <linearGradient id="back" x2=".84" y2="1">
+    <stop stop-color="#ffdda1"/><stop offset="1" stop-color="#ff794b"/>
+  </linearGradient>
+  <linearGradient id="fold">
+    <stop stop-color="#200319" stop-opacity=".5"/><stop offset=".035" stop-color="#110114" stop-opacity=".08"/>
+    <stop offset=".09" stop-color="#fff2c4" stop-opacity=".21"/><stop offset=".24" stop-color="#fff9b2" stop-opacity=".05"/>
+    <stop offset=".54" stop-color="white" stop-opacity="0"/><stop offset=".87" stop-color="#240024" stop-opacity=".08"/>
+    <stop offset=".97" stop-color="#200319" stop-opacity=".5"/><stop offset="1" stop-color="#fff2c4" stop-opacity=".11"/>
+  </linearGradient>
+  <linearGradient id="bean" x1=".15" y1=".1" x2=".75" y2=".85">
+    <stop stop-color="#ab4e2d"/><stop offset=".4" stop-color="#6d281c"/><stop offset="1" stop-color="#2c1222"/>
+  </linearGradient>
+  <filter id="shadow" x="-40%" y="-40%" width="190%" height="195%"><feGaussianBlur stdDeviation="11"/></filter>
+  <filter id="small" x="-40%" y="-60%" width="180%" height="240%"><feGaussianBlur stdDeviation="3"/></filter>
+  <pattern id="seams" width="4" height="4" patternUnits="userSpaceOnUse">
+    <rect width="1.4" height="4" fill="#190517" opacity=".24"/>
+    <rect x="1.4" width="1.4" height="4" fill="#fff6c2" opacity=".15"/>
+  </pattern>
+  <path id="pouch" d="M3 0H313V21L309 24L313 26V38Q300 191 318 425L313 464Q165 474 1 464L-2 431Q13 259 3 38V26L7 24L3 21Z"/>
+  <path id="D" d="M0 0H28C55 0 59 14 59 43S55 86 28 86H0ZM23 17V69H27Q35 69 35 55V30Q35 17 27 17Z"/>
+  <g id="logotype" fill-rule="evenodd">
+    <use xlink:href="#D"/>
+    <path d="M63 0H87V61Q87 69 93 69T99 61V0H123V61Q123 87 93 87T63 61Z"/>
+    <path d="M184 29H161Q161 15 155 15C149 15 147 23 152 27L174 45C194 62 183 87 156 87Q126 87 126 57H149Q149 71 156 71C163 71 164 62 158 58L139 43C114 25 129 -1 155 -1Q184 -1 184 29Z"/>
+    <path d="M188 0H212V31L225 0H250L231 40L251 86H225L212 53V86H188Z"/>
+    <use xlink:href="#D" y="90"/>
+    <path d="M63 90H95Q123 90 123 114Q123 132 111 133Q123 135 123 151V176H99V149Q99 142 92 142H87V176H63ZM87 107V126H92Q99 126 99 116Q99 107 92 107Z"/>
+    <path d="M158 89Q188 89 188 120V146Q188 177 158 177T127 146V120Q127 89 158 89ZM158 106Q151 106 151 116V150Q151 160 158 160T164 150V116Q164 106 158 106Z"/>
+    <path d="M192 90H223Q250 90 250 118Q250 146 223 146H216V176H192ZM216 107V129H220Q227 129 227 118Q227 107 220 107Z"/>
+  </g>
+  <g id="bag" font-family="Arial, sans-serif" text-anchor="middle" font-weight="700">
+    <use xlink:href="#pouch" x="29" y="29" fill="#4a101e" opacity=".55" filter="url(#shadow)"/>
+    <use xlink:href="#pouch" x="7" y="9" fill="#451223" opacity=".77" filter="url(#small)"/>
+    <use xlink:href="#pouch"/>
+    <path d="M3 0H313V19H3ZM2 445H315L313 464Q165 474 1 464Z" fill="url(#seams)"/>
+    <path d="M6 30H310M6 34H310M3 443H314" stroke="#32031d" stroke-opacity=".28" stroke-width="2"/>
+    <path d="M6 32H310M6 36H310M3 445H314" stroke="#fffcd9" stroke-opacity=".35"/>
+    <g fill="currentColor">
+      <text x="158" y="65" font-size="12" letter-spacing="3.8">SPECIALTY COFFEE</text>
+      <use xlink:href="#logotype" x="33" y="78"/>
+    </g>
+    <circle cx="157" cy="338" r="69" fill="currentColor"/>
+    <path id="wave" d="M4 331Q42 305 85 327T179 325T261 318T314 332V390H3Z"/>
+    <g fill="none" stroke="currentColor">
+      <path id="stripe" d="M4 331Q42 305 85 327T179 325T261 318T314 332" stroke-width="6"/>
+      <use xlink:href="#stripe" y="13"/><use xlink:href="#stripe" y="26"/><use xlink:href="#stripe" y="39"/>
+    </g>
+    <path d="M3 378H314V440H2Z"/>
+    <text x="158" y="429" fill="currentColor" font-size="10" letter-spacing="2.1">WHOLE BEAN • 250 g</text>
+    <use xlink:href="#pouch" fill="url(#fold)"/>
+    <path d="M2 439L27 398L5 430M313 442L283 408L315 431M5 37L33 60L19 41M311 35L283 57L310 42" fill="#210e25" opacity=".14"/>
+  </g>
+  <g id="coffee">
+    <ellipse cx="5" cy="6" rx="22" ry="14" fill="#6c0f00" opacity=".65" filter="url(#small)"/>
+    <ellipse rx="22" ry="14" fill="url(#bean)"/>
+    <path d="M-21 0C-4 13 9 -13 21 -1C6 -7 -2 16 -21 0" fill="#300e19"/>
+    <path d="M-18 -2Q-14 -11 -4 -11" fill="none" stroke="#e79058" stroke-width="2" opacity=".55"/>
+  </g>
+</defs>
+<rect width="900" height="600" fill="url(#back)"/>
+<path d="M530 0H900V600H0V498Z" fill="#ed4b2c" opacity=".16"/>
+<g font-family="Arial,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="2.4" font-size="20">
+  <g transform="translate(502 32) rotate(9 156 238)">
+    <use xlink:href="#bag" fill="#311531" color="#ffa5b4"/>
+    <text x="158" y="408" fill="#ffa5b4">MIDNIGHT</text>
+  </g>
+  <g transform="translate(117 72) rotate(-9 156 238)">
+    <use xlink:href="#bag" fill="#e73320" color="#fff3bd"/>
+    <text x="158" y="408" fill="#fff3bd">SUNSET</text>
+  </g>
+</g>
+<use xlink:href="#coffee" transform="translate(46 374) rotate(37)"/>
+<use xlink:href="#coffee" transform="translate(87 393) rotate(-42) scale(.84)"/>
+<use xlink:href="#coffee" transform="translate(61 453) rotate(-29) scale(.91)"/>
+<use xlink:href="#coffee" transform="translate(816 501) rotate(-53)"/>
+<use xlink:href="#coffee" transform="translate(851 459) rotate(33) scale(.81)"/>
+<use xlink:href="#coffee" transform="translate(767 569) rotate(11) scale(1.05)"/>
+<use xlink:href="#coffee" transform="translate(424 47) rotate(-24) scale(.87)"/>
+</svg>

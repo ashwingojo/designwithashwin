@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="t d">
+<title id="t">Offset</title><desc id="d">Block lettering pulses in lime and hot pink on a vivid violet field.</desc>
+<defs>
+  <path id="O" d="M92 0C151 0 182 40 182 102S151 204 92 204S2 164 2 102 33 0 92 0ZM92 53C72 53 63 69 63 102S72 151 92 151S121 135 121 102 112 53 92 53Z" fill-rule="evenodd"/>
+  <path id="F" d="M0 3H173V55H60V83H151V133H60V201H0Z" fill-rule="evenodd"/>
+  <path id="S" d="M179 68H118Q116 46 87 46Q64 46 64 58C64 83 182 62 182 138Q182 204 91 204Q0 204 0 131H62Q64 157 94 157Q119 157 119 145C119 121 3 142 3 65Q3 0 90 0Q175 0 179 68Z" fill-rule="evenodd"/>
+  <path id="E" d="M0 3H171V53H59V80H153V124H59V151H173V201H0Z" fill-rule="evenodd"/>
+  <path id="T" d="M0 3H182V57H121V201H61V57H0Z" fill-rule="evenodd"/>
+  <g id="mark"><path d="M-10 0H10M0 -10V10" stroke="#ebe9ff" stroke-width="2.5"/><circle r="5" fill="none" stroke="#ebe9ff" stroke-width="2"/></g>
+  <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse" patternTransform="rotate(19)"><circle cx="6" cy="6" r="3.3" fill="#1a1157"/></pattern>
+  <linearGradient id="base" x2=".85" y2="1"><stop stop-color="#6238fd"/><stop offset="1" stop-color="#461feb"/></linearGradient>
+</defs>
+<style>
+@media (prefers-reduced-motion:no-preference){
+  .hit{animation:hit 2.85s cubic-bezier(.46,0,.24,1) infinite}
+  .echo{animation:echo 2.85s cubic-bezier(.46,0,.24,1) infinite}
+  .spin{animation:spin 14s linear infinite}
+  .roll{animation:spin 8s linear reverse infinite}
+}
+@keyframes hit{0%,42%,100%{transform:translate(0,0)}15%{transform:translate(-10px,-16px)}26%{transform:translate(3px,5px)}}
+@keyframes echo{0%,42%,100%{transform:translate(0,0)}15%{transform:translate(-5px,-8px)}26%{transform:translate(2px,3px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+<rect width="900" height="600" fill="url(#base)"/>
+<path d="M0 0H375L0 238ZM900 600H545L900 372Z" fill="url(#dots)" opacity=".55"/>
+<g transform="translate(781 134)">
+  <g class="spin">
+    <polygon points="69,0 36,10 60,34 26,26 35,60 10,36 0,69 -10,36 -34,60 -26,26 -60,34 -36,10 -69,0 -36,-10 -60,-34 -26,-26 -35,-60 -10,-36 0,-69 10,-36 35,-60 26,-26 60,-35 36,-10" fill="#ff699e" stroke="#171032" stroke-width="5"/>
+    <path d="M-16 -6H16M-16 6H16" stroke="#171032" stroke-width="7"/>
+  </g>
+</g>
+<g transform="translate(119 462) rotate(32)" fill="none" stroke="#e7f4ff" stroke-width="4">
+  <g class="roll"><ellipse rx="54" ry="19" transform="rotate(0)"/><ellipse rx="54" ry="19" transform="rotate(30)"/><ellipse rx="54" ry="19" transform="rotate(60)"/><ellipse rx="54" ry="19" transform="rotate(90)"/><ellipse rx="54" ry="19" transform="rotate(120)"/><ellipse rx="54" ry="19" transform="rotate(150)"/></g>
+</g>
+<g transform="translate(440 287) rotate(-8) skewX(-8) translate(-312 -210)">
+  <g transform="translate(0 0)" stroke="#15102d" stroke-width="4.5" stroke-linejoin="round">
+    <g transform="translate(15 24)"><use href="#O" fill="#120f2d" class="fixed" style="animation-delay:0.00s"/></g>
+    <g transform="translate(10 16)"><use href="#O" fill="#ff4b91" class="fixed" style="animation-delay:0.00s"/></g>
+    <g transform="translate(5 8)"><use href="#O" fill="#0e1035" class="echo" style="animation-delay:0.00s"/></g>
+    <g transform="translate(0 0)"><use href="#O" fill="#ecff48" class="hit" style="animation-delay:0.00s"/></g>
+  </g>
+  <g transform="translate(192 0)" stroke="#15102d" stroke-width="4.5" stroke-linejoin="round">
+    <g transform="translate(15 24)"><use href="#F" fill="#120f2d" class="fixed" style="animation-delay:0.14s"/></g>
+    <g transform="translate(10 16)"><use href="#F" fill="#ff4b91" class="fixed" style="animation-delay:0.14s"/></g>
+    <g transform="translate(5 8)"><use href="#F" fill="#0e1035" class="echo" style="animation-delay:0.14s"/></g>
+    <g transform="translate(0 0)"><use href="#F" fill="#ecff48" class="hit" style="animation-delay:0.14s"/></g>
+  </g>
+  <g transform="translate(376 0)" stroke="#15102d" stroke-width="4.5" stroke-linejoin="round">
+    <g transform="translate(15 24)"><use href="#F" fill="#120f2d" class="fixed" style="animation-delay:0.28s"/></g>
+    <g transform="translate(10 16)"><use href="#F" fill="#ff4b91" class="fixed" style="animation-delay:0.28s"/></g>
+    <g transform="translate(5 8)"><use href="#F" fill="#0e1035" class="echo" style="animation-delay:0.28s"/></g>
+    <g transform="translate(0 0)"><use href="#F" fill="#ecff48" class="hit" style="animation-delay:0.28s"/></g>
+  </g>
+  <g transform="translate(75 216)" stroke="#15102d" stroke-width="4.5" stroke-linejoin="round">
+    <g transform="translate(15 24)"><use href="#S" fill="#120f2d" class="fixed" style="animation-delay:0.42s"/></g>
+    <g transform="translate(10 16)"><use href="#S" fill="#ff4b91" class="fixed" style="animation-delay:0.42s"/></g>
+    <g transform="translate(5 8)"><use href="#S" fill="#0e1035" class="echo" style="animation-delay:0.42s"/></g>
+    <g transform="translate(0 0)"><use href="#S" fill="#ecff48" class="hit" style="animation-delay:0.42s"/></g>
+  </g>
+  <g transform="translate(267 216)" stroke="#15102d" stroke-width="4.5" stroke-linejoin="round">
+    <g transform="translate(15 24)"><use href="#E" fill="#120f2d" class="fixed" style="animation-delay:0.56s"/></g>
+    <g transform="translate(10 16)"><use href="#E" fill="#ff4b91" class="fixed" style="animation-delay:0.56s"/></g>
+    <g transform="translate(5 8)"><use href="#E" fill="#0e1035" class="echo" style="animation-delay:0.56s"/></g>
+    <g transform="translate(0 0)"><use href="#E" fill="#ecff48" class="hit" style="animation-delay:0.56s"/></g>
+  </g>
+  <g transform="translate(451 216)" stroke="#15102d" stroke-width="4.5" stroke-linejoin="round">
+    <g transform="translate(15 24)"><use href="#T" fill="#120f2d" class="fixed" style="animation-delay:0.70s"/></g>
+    <g transform="translate(10 16)"><use href="#T" fill="#ff4b91" class="fixed" style="animation-delay:0.70s"/></g>
+    <g transform="translate(5 8)"><use href="#T" fill="#0e1035" class="echo" style="animation-delay:0.70s"/></g>
+    <g transform="translate(0 0)"><use href="#T" fill="#ecff48" class="hit" style="animation-delay:0.70s"/></g>
+  </g>
+</g>
+<use href="#mark" x="37" y="35"/><use href="#mark" x="863" y="35"/><use href="#mark" x="37" y="565"/><use href="#mark" x="863" y="565"/>
+<g font-family="Arial,sans-serif" font-size="15" font-weight="bold" letter-spacing="4" fill="#f3edff"><text x="72" y="42">TYPE IN MOTION</text><text x="828" y="571" text-anchor="end">COLOUR SHIFT</text></g>
+</svg>

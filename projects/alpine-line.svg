@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="t d">
+<title id="t">The Alpine Line</title><desc id="d">A scarlet train glides past a sunlit mountain lake in a moving travel poster.</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#73cfe8"/><stop offset="1" stop-color="#ffeece"/></linearGradient>
+  <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#8fe5d1"/><stop offset="1" stop-color="#157a91"/></linearGradient>
+  <path id="pine" d="M-5 0v-22h-28l17-35h-11l19-40h-8l16-38 16 38H8l19 40H16l17 35H5V0Z"/>
+  <path id="bird" fill="none" stroke="#174764" stroke-width="4" stroke-linecap="round" d="M0 0Q10 -3 19 10Q24 0 38 -2"/>
+  <g id="coach">
+    <rect x="0" y="52" width="239" height="18" fill="#192a46"/>
+    <rect x="4" y="4" width="231" height="72" rx="11" fill="#ff4831"/>
+    <path d="M4 12Q5 0 20 0H219Q233 0 235 12Z" fill="#fff5dd"/>
+    <rect x="4" y="18" width="231" height="34" fill="#ffedc8"/>
+    <g transform="translate(16 22)"><rect width="24" height="24" rx="4" fill="#192c4b"/><path d="M0 5Q0 0 4 0H20L0 20Z" fill="#467392"/></g><g transform="translate(46 22)"><rect width="24" height="24" rx="4" fill="#192c4b"/><path d="M0 5Q0 0 4 0H20L0 20Z" fill="#467392"/></g><g transform="translate(76 22)"><rect width="24" height="24" rx="4" fill="#192c4b"/><path d="M0 5Q0 0 4 0H20L0 20Z" fill="#467392"/></g><g transform="translate(106 22)"><rect width="24" height="24" rx="4" fill="#192c4b"/><path d="M0 5Q0 0 4 0H20L0 20Z" fill="#467392"/></g><g transform="translate(136 22)"><rect width="24" height="24" rx="4" fill="#192c4b"/><path d="M0 5Q0 0 4 0H20L0 20Z" fill="#467392"/></g><g transform="translate(166 22)"><rect width="24" height="24" rx="4" fill="#192c4b"/><path d="M0 5Q0 0 4 0H20L0 20Z" fill="#467392"/></g>
+    <rect x="199" y="17" width="26" height="56" rx="3" fill="#cc272d"/>
+    <rect x="203" y="22" width="18" height="24" rx="3" fill="#152e49"/>
+    <path d="M6 68H197M227 68H233" stroke="#ffdb8a" stroke-width="3"/>
+    <path d="M20 76H70L63 84H27ZM170 76H220L213 84H177Z" fill="#132c43"/>
+  </g>
+  <pattern id="bridge" width="205" height="145" patternUnits="userSpaceOnUse" x="12" y="480">
+    <path d="M0 0H205V145H184V104C184 0 21 0 21 104V145H0Z" fill="#1d3d56"/>
+    <path d="M0 0H205V145H196V104C196 -8 9 -8 9 104V145H0Z" fill="#f7bf7f"/>
+    <path d="M0 9H205" stroke="#da8253" stroke-width="6"/>
+  </pattern>
+</defs>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  .train{animation:travel 4s linear infinite}
+  .birds{animation:glide 6s ease-in-out infinite alternate}
+  .ripple{animation:sway 4s ease-in-out infinite alternate}
+}
+@keyframes travel{to{transform:translateX(239px)}}
+@keyframes glide{to{transform:translate(-39px,14px)}}
+@keyframes sway{from{transform:translateX(-11px)}to{transform:translateX(11px)}}
+</style>
+<rect width="900" height="350" fill="url(#sky)"/>
+<circle cx="700" cy="169" r="124" fill="#ffdc77"/>
+<path d="M0 202q12 -19 44 -20 33 -46 73 -9 31 -3 44 14 42 -7 62 15ZM458 106q30 -26 60 -13 38 -58 87 -5 38 -9 53 9l83 9ZM720 147q27 -18 69 -14 27 -32 79 -17l32 -11v42Z" fill="#fff5de"/>
+<path fill="#749bc0" d="M0 238L56 211 149 236 233 180 292 224 385 151 466 216 531 180 648 237 800 118 900 187V350H0Z"/>
+<path fill="#366996" d="M78 346L249 231 308 251 486 109 544 156 604 123 726 219 813 168 900 195V346Z"/>
+<path fill="#fcffff" d="M250 298L486 109 544 156 604 123 681 185 622 158 610 180 590 158 566 200 524 181 501 227 481 198 461 211 473 154 382 246 412 197 351 258 366 231Z"/>
+<path fill="#b9dbeb" d="M486 109L544 156 604 123 566 200 524 181 501 227 481 198 461 211 482 149 528 166ZM610 180L622 158 681 185 604 123Z"/>
+<path fill="#278b8e" d="M0 196L79 210 152 243 200 235 343 295 443 306 526 267 654 259 792 198 900 223V348H0Z"/>
+<path fill="#134963" d="M0 234L122 282 218 290 310 322 418 319 588 299 660 304 900 238V360H0Z"/>
+<rect y="335" width="900" height="265" fill="url(#lake)"/>
+<path fill="#b4f2da" d="M405 336h211l-57 8h50l-125 13 43 6-102 8 36 7-100 9 9 -24 -35 -7 74 -9Z"/>
+<path class="ripple" fill="#fff5d9" d="M339 346h120l-60 4ZM508 368h123l-55 5ZM290 373h78l-8 4ZM421 382h110l-63 4ZM580 394h75l-64 5ZM438 535h123l-41 5ZM320 558h91l-30 4ZM495 578h108l-43 7Z"/>
+<g fill="#185056"><use href="#pine" transform="translate(20 370) scale(1.2)"/><use href="#pine" transform="translate(68 362) scale(0.95)"/><use href="#pine" transform="translate(135 364) scale(0.74)"/><use href="#pine" transform="translate(166 365) scale(0.68)"/><use href="#pine" transform="translate(201 362) scale(0.48)"/><use href="#pine" transform="translate(243 360) scale(0.3)"/><use href="#pine" transform="translate(747 372) scale(0.72)"/><use href="#pine" transform="translate(792 378) scale(0.97)"/><use href="#pine" transform="translate(851 369) scale(1.08)"/><use href="#pine" transform="translate(898 378) scale(0.84)"/>
+  <path d="M0 331L215 351 302 362 0 369ZM900 330L738 347 657 371 900 374Z"/>
+</g>
+<g class="birds"><use href="#bird" x="752" y="53"/><use href="#bird" transform="translate(710 87) scale(.7)"/><use href="#bird" transform="translate(772 95) scale(.54)"/></g>
+<g fill="#113d53" font-family="Arial, sans-serif" font-weight="900">
+  <text x="56" y="59" font-size="24" letter-spacing="9">THE</text>
+  <text x="50" y="139" font-size="89" letter-spacing="-5" textLength="327" lengthAdjust="spacingAndGlyphs">ALPINE</text>
+  <text x="50" y="219" font-size="89" letter-spacing="-5">LINE</text>
+</g>
+<g transform="translate(0 392)"><g class="train"><use href="#coach" x="-480"/><use href="#coach" x="-241"/><use href="#coach" x="-2"/><use href="#coach" x="237"/><use href="#coach" x="476"/><use href="#coach" x="715"/></g></g>
+<path fill="#10293f" d="M0 476H900V485H0Z"/>
+<rect y="482" width="900" height="118" fill="url(#bridge)"/>
+<g fill="#0e343f"><use href="#pine" transform="translate(2 664) scale(2.92)"/><use href="#pine" transform="translate(66 666) scale(2.15)"/><use href="#pine" transform="translate(120 643) scale(1.1)"/><use href="#pine" transform="translate(158 651) scale(0.91)"/><use href="#pine" transform="translate(769 663) scale(0.96)"/><use href="#pine" transform="translate(843 653) scale(1.88)"/><use href="#pine" transform="translate(902 653) scale(2.93)"/></g>
+</svg>

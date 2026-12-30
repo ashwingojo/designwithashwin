@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#061b30" />
+    <meta name="description" content="A transit planner that pairs train times with a map of the journey ahead." />
+    <title>Line Shift — Live demo · Pauldhinakaran (Ashwin)</title>
+    <link rel="icon" href="../../../compass.svg" />
+
+    <link rel="stylesheet" href="../../../css/fonts.css" />
+    <link rel="stylesheet" href="../../../css/live.css" />
+    <link rel="stylesheet" href="line-shift.css" />
+    <script defer src="demo.js"></script>
+  </head>
+  <body>
+    <div id="root" data-project="line-shift">
+      <header class="live-header">
+        <a href="../index.html">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 12H4m7-7-7 7 7 7"></path>
+          </svg>
+          Back to project
+        </a>
+        <div>
+          <svg width="38" height="38" viewBox="-32 -32 64 64" fill="none" aria-hidden="true">
+            <g transform="rotate(0)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(45)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(90)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(135)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(180)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(225)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(270)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <g transform="rotate(315)">
+              <path d="M0 -5V-23" stroke="currentColor" stroke-width="2.6"></path>
+              <path
+                d="M-1.5 -21v-2c0-2-1.15-2.9-1.15-5a2.65 2.65 0 0 1 5.3 0c0 2.1-1.15 3-1.15 5v2Z"
+                fill="currentColor"
+              ></path>
+              <path d="M-2 -23H2 M-1.7 -9H1.7" stroke="#fff1b3" stroke-width="1.5" stroke-linecap="round"></path>
+            </g>
+            <circle r="18.7" stroke="currentColor" stroke-width="5"></circle>
+            <circle r="18.7" stroke="#9e641f" stroke-width="1.3"></circle>
+            <circle r="20.7" stroke="#fff0ad"></circle>
+            <circle r="6.2" fill="#17354a" stroke="currentColor" stroke-width="2.8"></circle>
+            <circle r="2.6" fill="#ffe69c"></circle>
+          </svg>
+          <strong>Line Shift</strong>
+          <span>Live demo</span>
+        </div>
+      </header>
+      <main>
+        <div class="ls-demo">
+          <div class="ls-shell" data-route="false">
+            <section class="ls-planner">
+              <div class="ls-head">
+                <strong>
+                  <svg viewBox="0 0 32 22" width="31" aria-hidden="true">
+                    <path d="M0 22L13 0H20L7 22ZM12 22L25 0H32L19 22Z" fill="#cbfa49"></path>
+                  </svg>
+                  Line Shift
+                </strong>
+                <span>Sample timetable</span>
+              </div>
+              <h1 tabindex="-1" data-screen="plan">Where to?</h1>
+              <div class="ls-fields" data-screen="plan">
+                <div>
+                  <span>From</span>
+                  Central Station
+                </div>
+                <label>
+                  <span>To</span>
+                  <select aria-label="Destination">
+                    <option value="0" selected="">West End</option>
+                    <option value="1">Green Park</option>
+                    <option value="2">East Quay</option>
+                  </select>
+                  <svg viewBox="0 0 16 12" width="16" aria-hidden="true">
+                    <path
+                      d="M2 3L8 9 14 3"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    ></path>
+                  </svg>
+                </label>
+              </div>
+              <button type="button" class="ls-cta" data-screen="plan">Find a route</button>
+              <div class="ls-trains" data-screen="plan">
+                <h2>Next trains</h2>
+                <span>9:41 AM</span>
+              </div>
+              <button type="button" class="ls-train" aria-pressed="true" data-screen="plan">
+                <span class="ls-badge" style="background: #cecfff">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="2" width="16" height="17" rx="4"></rect>
+                    <path d="M4 12h16M8 19l-3 3m11-3 3 3M8 15.5h.2m7.6 0h.2M10 6h4"></path>
+                  </svg>
+                </span>
+                <span>
+                  <b>West End</b>
+                  <small>Line 3 · Platform 1</small>
+                </span>
+                <strong>3 min</strong>
+              </button>
+              <button type="button" class="ls-train" aria-pressed="false" data-screen="plan">
+                <span class="ls-badge" style="background: #ffac82">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="2" width="16" height="17" rx="4"></rect>
+                    <path d="M4 12h16M8 19l-3 3m11-3 3 3M8 15.5h.2m7.6 0h.2M10 6h4"></path>
+                  </svg>
+                </span>
+                <span>
+                  <b>Green Park</b>
+                  <small>Line 5 · Platform 2</small>
+                </span>
+                <strong>9 min</strong>
+              </button>
+              <button type="button" class="ls-train" aria-pressed="false" data-screen="plan">
+                <span class="ls-badge" style="background: #7bdecd">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="2" width="16" height="17" rx="4"></rect>
+                    <path d="M4 12h16M8 19l-3 3m11-3 3 3M8 15.5h.2m7.6 0h.2M10 6h4"></path>
+                  </svg>
+                </span>
+                <span>
+                  <b>East Quay</b>
+                  <small>Line 8 · Platform 4</small>
+                </span>
+                <strong>14 min</strong>
+              </button>
+              <h1 tabindex="-1" data-screen="trip">West End</h1>
+              <div class="ls-service" data-screen="trip">
+                <span class="ls-badge" style="background: #cecfff">
+                  <svg
+                    width="24"
+                    height="24"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="4" y="2" width="16" height="17" rx="4"></rect>
+                    <path d="M4 12h16M8 19l-3 3m11-3 3 3M8 15.5h.2m7.6 0h.2M10 6h4"></path>
+                  </svg>
+                </span>
+                <span>Line 3 · Platform 1</span>
+              </div>
+              <ol class="ls-stops" data-screen="trip">
+                <li>
+                  Central Station
+                  <span>9:44</span>
+                </li>
+                <li>
+                  Arts Quarter
+                  <span>9:48</span>
+                </li>
+                <li>
+                  River Road
+                  <span>9:51</span>
+                </li>
+                <li>
+                  West End
+                  <span>9:56</span>
+                </li>
+              </ol>
+              <button type="button" class="ls-return" data-screen="trip">Change route</button>
+            </section>
+            <section class="ls-details" aria-label="Journey details">
+              <div class="ls-map">
+                <svg
+                  viewBox="0 0 720 430"
+                  role="img"
+                  aria-label="Route from Central Station to West End. Current stop Central Station"
+                >
+                  <defs>
+                    <pattern
+                      id="ls-city"
+                      width="136"
+                      height="94"
+                      patternUnits="userSpaceOnUse"
+                      patternTransform="rotate(-15)"
+                    >
+                      <rect width="136" height="94" fill="#e7e7df"></rect>
+                      <path d="M0 0H136V94H0ZM68 0V94M0 49H136" fill="none" stroke="#fafbf6" stroke-width="5"></path>
+                      <path d="M14 10H50V31H14ZM81 62H121V84H81Z" fill="#ddded5"></path>
+                    </pattern>
+                    <pattern id="ls-trees" width="17" height="17" patternUnits="userSpaceOnUse">
+                      <rect width="17" height="17" fill="#c2eab2"></rect>
+                      <circle r="2" cx="5" cy="5" fill="#acd899"></circle>
+                    </pattern>
+                  </defs>
+                  <rect x="-900" y="-500" width="2520" height="1430" fill="url(#ls-city)"></rect>
+                  <path
+                    d="M-70 0H164L130 113 7 190H-70ZM250 0H430V92L380 137H316ZM505 355L613 280L709 354V464H505Z"
+                    fill="url(#ls-trees)"
+                  ></path>
+                  <path
+                    d="M541 -220C588 42 290 108 547 163S717 308 713 507S925 542 942 780"
+                    fill="none"
+                    stroke="#a7dff3"
+                    stroke-width="60"
+                  ></path>
+                  <g fill="none" stroke="#fff" stroke-linejoin="round">
+                    <path
+                      d="M-500 481L-61 340 109 169 250 28H538M121 555L284 384 436 384 593 240H883M-210 334H335L788 -119M224 608L215 -120M-200 230H347L531 42H912M35 -20L389 334H909M111 -33L428 284H813"
+                      stroke-width="8"
+                    ></path>
+                    <path
+                      d="M-217 542L-28 353V93H201L384 276H867M55 673V439L304 190H448L723 -85M-280 298H232L469 61H731M274 638L641 271V-300"
+                      stroke-width="14"
+                    ></path>
+                  </g>
+                  <g font-size="13" font-weight="800" fill="#687367" letter-spacing="2">
+                    <text x="34" y="67">NORTH HILL</text>
+                    <text x="314" y="306">CENTRE</text>
+                    <text x="531" y="388">GARDENS</text>
+                  </g>
+                  <g fill="none" stroke-linecap="round" stroke-linejoin="round" class="ls-track">
+                    <path d="M158 333L238 253H339Q354 253 365 242L491 116" stroke="#161c20" stroke-width="19"></path>
+                    <path d="M158 333L238 253H339Q354 253 365 242L491 116" stroke="#c9fa42" stroke-width="10"></path>
+                  </g>
+                  <g class="ls-map-stops">
+                    <circle cx="158" cy="333" r="10" fill="white" stroke="#131c21" stroke-width="6"></circle>
+                    <circle cx="238" cy="253" r="10" fill="white" stroke="#131c21" stroke-width="6"></circle>
+                    <circle cx="414" cy="193" r="10" fill="white" stroke="#131c21" stroke-width="6"></circle>
+                    <circle cx="491" cy="116" r="10" fill="white" stroke="#131c21" stroke-width="6"></circle>
+                  </g>
+                  <g transform="translate(491 116)" class="ls-destination">
+                    <path d="M-10-26H10L0-15Z" fill="#151b1f"></path>
+                    <rect x="-75" y="-68" width="150" height="44" rx="22" fill="#151b1f"></rect>
+                    <text text-anchor="middle" y="-39" font-size="21" font-weight="800" fill="white">West End</text>
+                  </g>
+                  <circle cx="158" cy="333" r="28" fill="#3859ed" opacity=".17" class="ls-current"></circle>
+                  <circle
+                    cx="158"
+                    cy="333"
+                    r="15"
+                    fill="#4764eb"
+                    stroke="white"
+                    stroke-width="6"
+                    class="ls-current"
+                  ></circle>
+                  <rect x="61" y="358" width="194" height="40" rx="20" fill="white"></rect>
+                  <text x="158" y="385" font-size="19" font-weight="800" text-anchor="middle" fill="#181c1e">
+                    Central Station
+                  </text>
+                </svg>
+              </div>
+              <div class="ls-summary">
+                <div role="status">
+                  <div class="ls-duration">
+                    <strong>12 min</strong>
+                    <span>Arrive 9:56 AM</span>
+                  </div>
+                  <div class="ls-itinerary">
+                    <span class="ls-badge" style="background: #cecfff">
+                      <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        aria-hidden="true"
+                      >
+                        <rect x="4" y="2" width="16" height="17" rx="4"></rect>
+                        <path d="M4 12h16M8 19l-3 3m11-3 3 3M8 15.5h.2m7.6 0h.2M10 6h4"></path>
+                      </svg>
+                    </span>
+                    <div>
+                      <b>Line 3 · West End</b>
+                      <small>3 stops · Platform 1 · Depart 9:44</small>
+                    </div>
+                  </div>
+                </div>
+                <button class="ls-cta" type="button">Start trip</button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

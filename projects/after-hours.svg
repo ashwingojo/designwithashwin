@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="t d">
+<title id="t">After Hours</title><desc id="d">A film title in ivory lettering over a rainy night skyline and oversized copper moon.</desc>
+<defs>
+  <linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#071328"/><stop offset=".5" stop-color="#164357"/><stop offset=".84" stop-color="#e38260"/><stop offset="1" stop-color="#402042"/>
+  </linearGradient>
+  <radialGradient id="glow"><stop stop-color="#ffd690"/><stop offset=".58" stop-color="#f16f48" stop-opacity=".3"/><stop offset="1" stop-color="#ff4d22" stop-opacity="0"/></radialGradient>
+  <linearGradient id="moon" x2="0" y2="1"><stop stop-color="#ffbc77"/><stop offset="1" stop-color="#ed4c31"/></linearGradient>
+  <linearGradient id="shade" x1=".1" y1=".6" x2=".9" y2=".3"><stop stop-color="#09182d" stop-opacity=".73"/><stop offset="1" stop-color="#09182d" stop-opacity="0"/></linearGradient>
+  <pattern id="lamps" width="50" height="75" patternUnits="userSpaceOnUse">
+    <path fill="#63a5b6" d="M0 0h7v4H0zM0 16h7v4H0zM12 16h7v4h-7zM24 16h7v4h-7zM36 45h7v4h-7zM0 60h7v4H0zM12 60h7v4h-7z"/>
+    <path fill="#ffa570" d="M36 0h7v4h-7zM36 16h7v4h-7zM12 30h7v4h-7zM24 30h7v4h-7zM0 45h7v4H0zM24 60h7v4h-7z"/>
+  </pattern>
+  <pattern id="rain" width="182" height="182" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+    <path stroke="#c7e9ec" stroke-width="1.4" d="M21 12v32M45 52v16M85 121v42M144 14v23M147 82v43M8 86v13M124 52v16M38 100v28M93 10v9M118 142v33M65 7v16"/>
+  </pattern>
+  <g id="title" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-style="italic" font-size="196" letter-spacing="-9">
+    <text x="124" y="279" textLength="417" lengthAdjust="spacingAndGlyphs">After</text>
+    <text x="171" y="430" textLength="538" lengthAdjust="spacingAndGlyphs">Hours</text>
+  </g>
+</defs>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  .rain{animation:rain 1.05s linear infinite}
+  .beacon{animation:flash 3s infinite}
+  .lights{animation:traffic 4s linear infinite}
+  .titles{animation:float 6s ease-in-out infinite alternate}
+}
+@keyframes rain{to{transform:translate(-47.106px,175.799px)}}
+@keyframes flash{0%,40%,100%{opacity:.22}52%,65%{opacity:1}}
+@keyframes traffic{from{transform:translateX(-300px)}to{transform:translateX(902px)}}
+@keyframes float{from{transform:translateY(5px)}to{transform:translateY(-7px)}}
+</style>
+<rect width="900" height="600" fill="url(#sky)"/>
+<circle cx="666" cy="191" r="260" fill="url(#glow)"/>
+<circle cx="666" cy="191" r="142" fill="url(#moon)"/>
+<path d="M495 222h315l-250 6zM556 249h312l-154 8zM676 168h238l-107 9zM487 122h157l-117 6z" fill="#56374b" opacity=".43"/>
+<g fill="#2c4556"><path d="M0 280h110v-78h42v49h72v84h125v-31h23v35h84v-63h64v20h41v-95h22v-18h10v18h32v81h39v-35h26v27h16v-40h56v-61h57v82h80v290H0Z"/></g>
+<g><g transform="translate(0 156)">
+  <path stroke="#08172b" stroke-width="4" d="M39.5 0V-60"/><circle class="beacon" cx="39.5" cy="-60" r="3.5" fill="#ff5e41"/>
+  <path fill="#08172b" d="M0 0h79v380H0ZM13 -11h43v15H13Z"/>
+  <rect x="8" y="10" width="63" height="370" fill="url(#lamps)" opacity="0.75"/>
+</g>
+<g transform="translate(70 262)">
+  
+  <path fill="#08172b" d="M0 0h72v270H0ZM12 -11h40v15H12Z"/>
+  <rect x="8" y="10" width="56" height="260" fill="url(#lamps)" opacity="0.75"/>
+</g>
+<g transform="translate(136 330)">
+  
+  <path fill="#08172b" d="M0 0h52v195H0ZM8 -11h29v15H8Z"/>
+  <rect x="8" y="10" width="36" height="185" fill="url(#lamps)" opacity="0.4"/>
+</g>
+<g transform="translate(153 397)">
+  
+  <path fill="#08172b" d="M0 0h82v120H0ZM13 -11h45v15H13Z"/>
+  <rect x="8" y="10" width="66" height="110" fill="url(#lamps)" opacity="0.4"/>
+</g>
+<g transform="translate(235 425)">
+  
+  <path fill="#08172b" d="M0 0h110v100H0ZM18 -11h61v15H18Z"/>
+  <rect x="8" y="10" width="94" height="90" fill="url(#lamps)" opacity="0.7"/>
+</g>
+<g transform="translate(346 482)">
+  
+  <path fill="#08172b" d="M0 0h72v50H0ZM12 -11h40v15H12Z"/>
+  <rect x="8" y="10" width="56" height="40" fill="url(#lamps)" opacity="0.4"/>
+</g>
+<g transform="translate(426 451)">
+  
+  <path fill="#08172b" d="M0 0h65v88H0ZM10 -11h36v15H10Z"/>
+  <rect x="8" y="10" width="49" height="78" fill="url(#lamps)" opacity="0.45"/>
+</g>
+<g transform="translate(480 394)">
+  
+  <path fill="#08172b" d="M0 0h83v124H0ZM13 -11h46v15H13Z"/>
+  <rect x="8" y="10" width="67" height="114" fill="url(#lamps)" opacity="0.6"/>
+</g>
+<g transform="translate(552 365)">
+  <path stroke="#08172b" stroke-width="4" d="M33.5 0V-43"/><circle class="beacon" cx="33.5" cy="-43" r="3.5" fill="#ff5e41"/>
+  <path fill="#08172b" d="M0 0h67v160H0ZM11 -11h37v15H11Z"/>
+  <rect x="8" y="10" width="51" height="150" fill="url(#lamps)" opacity="0.5"/>
+</g>
+<g transform="translate(607 399)">
+  
+  <path fill="#08172b" d="M0 0h52v130H0ZM8 -11h29v15H8Z"/>
+  <rect x="8" y="10" width="36" height="120" fill="url(#lamps)" opacity="0.45"/>
+</g>
+<g transform="translate(644 318)">
+  
+  <path fill="#08172b" d="M0 0h87v210H0ZM14 -11h48v15H14Z"/>
+  <rect x="8" y="10" width="71" height="200" fill="url(#lamps)" opacity="0.7"/>
+</g>
+<g transform="translate(729 365)">
+  
+  <path fill="#08172b" d="M0 0h87v164H0ZM14 -11h48v15H14Z"/>
+  <rect x="8" y="10" width="71" height="154" fill="url(#lamps)" opacity="0.5"/>
+</g>
+<g transform="translate(789 282)">
+  <path stroke="#08172b" stroke-width="4" d="M39.5 0V-26"/><circle class="beacon" cx="39.5" cy="-26" r="3.5" fill="#ff5e41"/>
+  <path fill="#08172b" d="M0 0h79v248H0ZM13 -11h43v15H13Z"/>
+  <rect x="8" y="10" width="63" height="238" fill="url(#lamps)" opacity="0.85"/>
+</g>
+<g transform="translate(845 210)">
+  <path stroke="#08172b" stroke-width="4" d="M30 0V-109"/><circle class="beacon" cx="30" cy="-109" r="3.5" fill="#ff5e41"/>
+  <path fill="#08172b" d="M0 0h60v310H0ZM10 -11h33v15H10Z"/>
+  <rect x="8" y="10" width="44" height="300" fill="url(#lamps)" opacity="0.8"/>
+</g></g>
+<path fill="#08172b" d="M0 499h900v101H0z"/>
+<rect width="900" height="500" fill="url(#shade)"/>
+<rect class="rain" x="-100" y="-200" width="1200" height="720" fill="url(#rain)" opacity=".22"/>
+<g class="titles"><use href="#title" x="-4" y="8" fill="#9f322b"/><use href="#title" fill="#fff2d9"/></g>
+<path d="M0 508h900M0 521h900" stroke="#476477" stroke-width="2"/>
+<g class="lights"><path d="M62 515H271" stroke="#f75c3a" stroke-width="5"/><path d="M232 515h52" stroke="#fff4bb" stroke-width="5"/></g>
+<g fill="#f7cda0" font-family="Arial,sans-serif" font-size="15" letter-spacing="5">
+  <text x="53" y="62">NOCTURNE</text>
+  <text x="450" y="571" text-anchor="middle">A CITY IN THE RAIN</text>
+</g>
+</svg>
